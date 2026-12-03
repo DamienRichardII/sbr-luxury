@@ -1,4 +1,5 @@
 import { categories } from "./categories";
+import { whatsappUrl } from "./site";
 import { products } from "./products";
 
 export interface NavItem {
@@ -41,8 +42,8 @@ export const footerLinks = {
     { label: "Contact", href: "/contact" },
   ],
   help: [
-    { label: "Suivi de commande", href: "/compte" },
-    { label: "Paiement sécurisé", href: "/faq#paiement" },
+    { label: "Suivi de commande", href: whatsappUrl("Bonjour SBR Luxury, je souhaite suivre ma commande.") },
+    { label: "Paiement", href: "/faq#paiement" },
     { label: "Livraison", href: "/livraison" },
     { label: "Service client", href: "/contact" },
     { label: "Précommande", href: "/contact#precommande" },

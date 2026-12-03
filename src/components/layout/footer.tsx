@@ -3,7 +3,9 @@ import { Logo } from "@/components/ui/logo";
 import { SocialIcon } from "@/components/ui/social-link";
 import { NewsletterForm } from "./newsletter-form";
 import { footerLinks } from "@/data/navigation";
-import { socialHandle, socialLinks } from "@/data/site";
+import { MessageCircle } from "lucide-react";
+import { ButtonLink } from "@/components/ui/button";
+import { siteConfig, socialHandle, socialLinks, whatsappUrl } from "@/data/site";
 
 function Links({ title, items }: { title: string; items: { label: string; href: string }[] }) {
   const list = (
@@ -47,9 +49,21 @@ export function Footer() {
           <p className="mt-3 text-sm font-medium">{socialHandle}</p>
         </div>
         <div className="py-4 md:col-span-3 md:py-0 lg:col-span-1">
-          <h2 className="font-serif text-xl">Inscris-toi à notre newsletter</h2>
-          <p className="mt-1 text-sm text-muted">Sois la première informée des nouveautés et promotions exclusives.</p>
-          <NewsletterForm />
+          {siteConfig.backendConnected ? (
+            <>
+              <h2 className="font-serif text-xl">Inscris-toi à notre newsletter</h2>
+              <p className="mt-1 text-sm text-muted">Sois la première informée des nouveautés et promotions exclusives.</p>
+              <NewsletterForm />
+            </>
+          ) : (
+            <>
+              <h2 className="font-serif text-xl">Une question, une commande ?</h2>
+              <p className="mt-1 text-sm text-muted">Écris-nous sur WhatsApp : {siteConfig.whatsapp.display}. Nous répondons 7j/7.</p>
+              <ButtonLink href={whatsappUrl("Bonjour SBR Luxury, j'ai une question.")} target="_blank" rel="noopener noreferrer" className="mt-4 w-full sm:w-auto">
+                <MessageCircle className="size-4" aria-hidden /> Écrire sur WhatsApp
+              </ButtonLink>
+            </>
+          )}
         </div>
       </div>
       <div className="border-t border-stone px-4 py-5 text-center text-xs text-muted">

@@ -32,8 +32,11 @@ Logo transparent (header/footer), version « carte » crème (hero), favicon, `i
 Header 2 niveaux (sticky, menus déroulants, recherche, mini-panier), header mobile dédié (drawer + sous-menus) · hero logo + 2 CTA centrés · réassurance · catégories (carrousel snap mobile) · best sellers · bannière · services · footer (accordéons mobile) · 8 pages catalogue (filtres, tri, stock, états vides/chargement) · fiche produit (galerie, zoom, variantes, quantité, similaires) · panier · favoris · compte · contact · FAQ/livraison/retours/CGV/confidentialité · SEO (metadata, canonical, OG, sitemap, robots, JSON-LD Organisation ; JSON-LD Product activé quand `demo: false`) · `prefers-reduced-motion` respecté.
 Panier et favoris persistés en localStorage (aucune donnée bancaire).
 
+## Commande par WhatsApp (canal actuel)
+Le numéro est dans `src/data/site.ts` (`siteConfig.whatsapp`). Le panier, la fiche produit et le contact ouvrent WhatsApp avec un message prérempli (produits, variantes, quantités, total, liens). Règlement convenu avec l'équipe sur WhatsApp. Newsletter et connexion sont masquées tant que `siteConfig.backendConnected` est à `false`.
+
 ## Reste à brancher (volontairement NON simulé)
-- **Stripe Checkout** : le CTA de commande est désactivé (`siteConfig.paymentsConnected`).
+- **Stripe Checkout** : non utilisé pour l'instant (commande par WhatsApp).
 - **Supabase** : auth (`/compte`), catalogue/stock, commandes, newsletter et formulaire de contact (actuellement validés côté client seulement, rien n'est envoyé).
 - Back-office, stocks, fidélité, suivi de commande.
 - **Textes légaux** (CGV, retours, livraison, mentions légales, histoire) : encarts « À compléter » — à rédiger et faire valider.
@@ -42,3 +45,25 @@ Panier et favoris persistés en localStorage (aucune donnée bancaire).
 
 ## Note produits
 Les noms de produits de la maquette citent des marques tierces (maisons de luxe, Nike…). Ils n'ont **pas** été repris : le catalogue utilise des intitulés génériques. Ne pas présenter d'articles comme authentiques ou de marque sans justificatif.
+
+
+## Administration du catalogue (Supabase)
+
+La cheffe de projet gère les produits, prix, stocks et photos depuis **`/admin`** (e-mail + mot de passe). Contact pro du site : sbrluxury@outlook.fr.
+
+### Mise en route (une seule fois)
+1. Créer un projet sur supabase.com.
+2. *SQL Editor* : coller et exécuter `supabase/migration.sql` (tables, règles de sécurité RLS, bucket photos `product-images`).
+3. *Authentication > Users > Add user* : créer le compte de la cheffe de projet (e-mail + mot de passe). Puis désactiver « Allow new users to sign up » (Sign In / Providers).
+4. Autoriser ce compte comme administrateur (SQL Editor) :
+   `insert into public.admin_users (user_id) select id from auth.users where email = 'email-de-la-cheffe@exemple.com';`
+5. Sur Vercel (*Settings > Environment Variables*), puis redéployer :
+   - `NEXT_PUBLIC_SUPABASE_URL` (Project Settings > API > Project URL)
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY` (clé « anon / publishable », publique par conception et protégée par RLS)
+   - ne jamais utiliser la clé `service_role` dans le site.
+
+### Fonctionnement
+- Sans variables Supabase : le site affiche les produits de démonstration (`src/data/products.ts`).
+- Avec Supabase : seuls les produits réels et publiés s'affichent (catalogue vide = aucun produit fictif). Chaque enregistrement dans l'admin rafraîchit la boutique immédiatement (sinon cache de 60 s).
+- Les photos sont redimensionnées (1600 px max) avant envoi.
+- Les produits créés dans l'admin émettent les données structurées Product (SEO).

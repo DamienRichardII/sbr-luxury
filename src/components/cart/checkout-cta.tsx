@@ -1,18 +1,27 @@
-import { siteConfig } from "@/data/site";
+"use client";
+import { MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useCart } from "@/features/cart/store";
+import { useCatalog } from "@/features/catalog/provider";
+import { orderMessage, openWhatsApp } from "@/lib/whatsapp";
 
-/** Tant que Stripe n'est pas branché, le CTA est désactivé et explicité. */
+/** CTA de commande : envoie le panier récapitulé à SBR Luxury sur WhatsApp. */
 export function CheckoutCTA({ className }: { className?: string }) {
+  const lines = useCart((s) => s.lines);
+  const { products } = useCatalog();
   return (
     <div className={className}>
-      <Button disabled={!siteConfig.paymentsConnected} className="w-full" aria-describedby="checkout-note">
-        Passer la commande
+      <Button
+        className="w-full"
+        disabled={lines.length === 0}
+        aria-describedby="checkout-note"
+        onClick={() => openWhatsApp(orderMessage(lines, products, window.location.origin))}
+      >
+        <MessageCircle className="size-4" aria-hidden /> Commander sur WhatsApp
       </Button>
-      {!siteConfig.paymentsConnected && (
-        <p id="checkout-note" className="mt-2 text-center text-xs text-muted">
-          Paiement non connecté : Stripe Checkout sera activé prochainement.
-        </p>
-      )}
+      <p id="checkout-note" className="mt-2 text-center text-xs text-muted">
+        Votre panier est envoyé à notre équipe sur WhatsApp, qui confirme la disponibilité et le règlement avec vous.
+      </p>
     </div>
   );
 }

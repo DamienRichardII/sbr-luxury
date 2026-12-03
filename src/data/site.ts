@@ -6,12 +6,14 @@ export const siteConfig = {
     "SBR Luxury : sacs, vêtements, chaussures et accessoires de style luxe à prix accessibles. Livraison gratuite en France.",
   currency: "EUR",
   locale: "fr-FR",
+  /** Canal de commande actuel : WhatsApp (numéro au format international, sans + ni espaces) */
+  whatsapp: { number: "33668290610", display: "+33 6 68 29 06 10" },
   /** Passe à true quand Stripe Checkout est branché */
   paymentsConnected: false,
   /** Passe à true quand Supabase (auth/DB) est branché */
   backendConnected: false,
   freeShippingLabel: "Livraison gratuite en France",
-  contactEmail: "contact@sbrluxury.example", // À REMPLACER
+  contactEmail: "sbrluxury@outlook.fr",
   /** Logo officiel : png transparent (header, footer) et version « carte » crème (hero) */
   logo: {
     src: "/logos/sbr-luxury.png", width: 1428, height: 1578,
@@ -22,7 +24,11 @@ export const siteConfig = {
   editorialImage: "/images/editorial/banner.jpg",
 } as const;
 
+export const whatsappUrl = (text = "") =>
+  `https://wa.me/${siteConfig.whatsapp.number}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
+
 export const socialLinks = [
+  { id: "whatsapp", label: "WhatsApp", href: whatsappUrl("Bonjour SBR Luxury, j'ai une question.") },
   { id: "tiktok", label: "TikTok", href: "https://www.tiktok.com/@sbrluxury" },
   { id: "instagram", label: "Instagram", href: "https://www.instagram.com/sbrluxury" },
   { id: "snapchat", label: "Snapchat", href: "https://www.snapchat.com/add/sbrluxury" },

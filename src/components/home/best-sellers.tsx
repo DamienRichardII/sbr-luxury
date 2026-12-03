@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { getBestSellers } from "@/data/products";
+import { getCatalog } from "@/lib/catalog";
+import { pickBestSellers } from "@/lib/catalog-shared";
 import { ProductCard } from "@/components/product/product-card";
 import { Reveal } from "@/components/ui/reveal";
 
-export function BestSellers() {
-  const items = getBestSellers().slice(0, 6);
+export async function BestSellers() {
+  const items = pickBestSellers(await getCatalog()).slice(0, 6);
+  if (items.length === 0) return null;
   return (
     <section aria-labelledby="bs-title" className="mx-auto max-w-[var(--container-page)] px-4 pb-12 sm:px-6 lg:pb-16">
       <div className="mb-6 flex items-end justify-between gap-4">

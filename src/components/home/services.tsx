@@ -2,7 +2,7 @@ import { MessageCircle, Send, User, ArrowRight } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import { SocialIcon } from "@/components/ui/social-link";
-import { socialLinks } from "@/data/site";
+import { socialLinks, whatsappUrl } from "@/data/site";
 
 const card = "flex h-full flex-col gap-4 rounded-[var(--radius-card)] border border-stone bg-white/60 p-6 sm:flex-row sm:items-start";
 const iconWrap = "grid size-14 shrink-0 place-items-center rounded-full bg-stone";
@@ -18,7 +18,7 @@ export function Services() {
             <div className="flex flex-1 flex-col items-start">
               <h3 className="text-xl">Espace abonnés</h3>
               <p className="mt-1 text-sm text-muted">Suivez vos commandes, vos favoris et accédez à des offres exclusives.</p>
-              <ButtonLink href="/compte" variant="outline" className="mt-4">Se connecter <ArrowRight className="size-4" aria-hidden /></ButtonLink>
+              <ButtonLink href="/compte" variant="outline" className="mt-4">Mon espace <ArrowRight className="size-4" aria-hidden /></ButtonLink>
             </div>
           </div>
         </Reveal>
@@ -27,8 +27,8 @@ export function Services() {
             <span className={iconWrap}><MessageCircle className="size-6" strokeWidth={1.3} aria-hidden /></span>
             <div className="flex flex-1 flex-col items-start">
               <h3 className="text-xl">Messagerie</h3>
-              <p className="mt-1 text-sm text-muted">Une question ? Discutez avec notre équipe en direct !</p>
-              <ButtonLink href="/contact" variant="outline" className="mt-4">Ouvrir la messagerie <ArrowRight className="size-4" aria-hidden /></ButtonLink>
+              <p className="mt-1 text-sm text-muted">Une question ? Discutez avec notre équipe en direct sur WhatsApp !</p>
+              <ButtonLink href={whatsappUrl("Bonjour SBR Luxury, j'ai une question.")} target="_blank" rel="noopener noreferrer" variant="outline" className="mt-4">Ouvrir la messagerie <ArrowRight className="size-4" aria-hidden /></ButtonLink>
             </div>
           </div>
         </Reveal>
@@ -37,7 +37,7 @@ export function Services() {
             <span className={iconWrap}><Send className="size-6" strokeWidth={1.3} aria-hidden /></span>
             <div className="flex flex-1 flex-col items-start">
               <h3 className="text-xl">Précommande en DM</h3>
-              <p className="mt-1 text-sm text-muted">Un article spécifique ? Contacte-nous sur Instagram ou Snapchat.</p>
+              <p className="mt-1 text-sm text-muted">Un article spécifique ? Contacte-nous sur WhatsApp, Instagram ou Snapchat.</p>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {socialLinks.map((s) => (
                   <li key={s.id}>

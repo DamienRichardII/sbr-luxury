@@ -4,18 +4,19 @@ import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import { Sheet } from "@/components/ui/sheet";
 import { ProductImage } from "@/components/ui/product-image";
-import { products } from "@/data/products";
+import { useCatalog } from "@/features/catalog/provider";
 import { formatPrice } from "@/lib/utils";
 
 const norm = (s: string) => s.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
 
 export function SearchSheet({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) {
+  const { products } = useCatalog();
   const [q, setQ] = useState("");
   const results = useMemo(() => {
     const n = norm(q.trim());
     if (!n) return [];
     return products.filter((p) => norm(`${p.name} ${p.type} ${p.category}`).includes(n)).slice(0, 8);
-  }, [q]);
+  }, [q, products]);
   const close = () => onOpenChange(false);
   return (
     <Sheet open={open} onOpenChange={onOpenChange} side="top" title="Rechercher" className="max-h-[85dvh]">

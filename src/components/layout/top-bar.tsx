@@ -21,7 +21,7 @@ export function TopBar() {
   }, []);
   const M = messages[i]!;
   return (
-    <div className="on-dark bg-ink text-white">
+    <section aria-label="Informations boutique" className="on-dark bg-ink text-white">
       <div className="mx-auto flex h-10 max-w-[var(--container-page)] items-center justify-between gap-4 px-4 text-xs sm:px-6">
         {/* Mobile : un message à la fois, jamais coupé */}
         <div className="relative h-full flex-1 overflow-hidden md:hidden" aria-live="off">
@@ -51,6 +51,6 @@ export function TopBar() {
           ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 }

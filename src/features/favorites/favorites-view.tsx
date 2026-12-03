@@ -2,11 +2,12 @@
 import { Heart } from "lucide-react";
 import { ProductCard } from "@/components/product/product-card";
 import { ButtonLink } from "@/components/ui/button";
-import { products } from "@/data/products";
+import { useCatalog } from "@/features/catalog/provider";
 import { useFavorites } from "./store";
 import { useHydrated } from "@/hooks/use-hydrated";
 
 export function FavoritesView() {
+  const { products } = useCatalog();
   const hydrated = useHydrated();
   const slugs = useFavorites((s) => s.slugs);
   if (!hydrated) return <div className="h-64 animate-pulse rounded-[var(--radius-card)] bg-cream" aria-busy="true" />;

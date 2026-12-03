@@ -14,7 +14,7 @@ export function CategoryCards() {
             <Reveal delay={i * 0.07} className="h-full">
               <Link href={c.href} className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] bg-white shadow-soft ring-1 ring-stone transition-shadow duration-300 hover:shadow-[0_14px_36px_-14px_rgb(0_0_0/0.3)]">
                 <ProductImage
-                  src={c.image} alt="" label={c.name}
+                  src={c.image} alt="" label="Photo à venir"
                   sizes="(min-width:1024px) 19vw, (min-width:640px) 31vw, 62vw"
                   className="aspect-[4/3.4]"
                   imgClassName="transition-transform duration-700 ease-out group-hover:scale-110"

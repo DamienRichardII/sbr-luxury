@@ -2,7 +2,7 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type { CartLine } from "@/types";
-import { getProduct } from "@/data/products";
+import type { Product } from "@/types";
 
 interface CartState {
   lines: CartLine[];
@@ -44,5 +44,5 @@ export const useCart = create<CartState>()(
 );
 
 export const cartCount = (lines: CartLine[]) => lines.reduce((n, l) => n + l.quantity, 0);
-export const cartSubtotal = (lines: CartLine[]) =>
-  lines.reduce((sum, l) => sum + (getProduct(l.slug)?.price ?? 0) * l.quantity, 0);
+export const cartSubtotal = (lines: CartLine[], products: Product[]) =>
+  lines.reduce((sum, l) => sum + (products.find((p) => p.slug === l.slug)?.price ?? 0) * l.quantity, 0);

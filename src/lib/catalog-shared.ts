@@ -1,0 +1,56 @@
+import type { CategorySlug, Gender, Product } from "@/types";
+
+/** Ligne telle que stockée dans Supabase (table `products`). */
+export interface ProductRow {
+  id: string;
+  slug: string;
+  name: string;
+  category: CategorySlug;
+  type: string;
+  gender: Gender;
+  price: number | string;
+  compare_at_price: number | string | null;
+  description: string;
+  images: string[] | null;
+  colors: string[] | null;
+  sizes: string[] | null;
+  in_stock: boolean;
+  best_seller: boolean;
+  is_new: boolean;
+  published: boolean;
+  created_at: string;
+}
+
+/** `rank` = position par date de création (plus grand = plus récent). */
+export function rowToProduct(r: ProductRow, rank: number): Product {
+  const compare = r.compare_at_price == null ? undefined : Number(r.compare_at_price);
+  return {
+    slug: r.slug,
+    name: r.name,
+    category: r.category,
+    type: r.type,
+    gender: r.gender,
+    price: Number(r.price),
+    compareAtPrice: compare && compare > Number(r.price) ? compare : undefined,
+    description: r.description,
+    images: r.images ?? [],
+    colors: r.colors?.length ? r.colors : undefined,
+    sizes: r.sizes?.length ? r.sizes : undefined,
+    inStock: r.in_stock,
+    bestSeller: r.best_seller,
+    isNew: r.is_new,
+    addedRank: rank,
+    demo: false,
+  };
+}
+
+export const findProduct = (list: Product[], slug: string) => list.find((p) => p.slug === slug);
+export const pickBestSellers = (list: Product[]) => list.filter((p) => p.bestSeller);
+export const pickSimilar = (list: Product[], p: Product, n = 4) =>
+  list
+    .filter((x) => x.slug !== p.slug)
+    .sort((a, b) => Number(b.category === p.category) - Number(a.category === p.category))
+    .slice(0, n);
+
+export const slugify = (s: string) =>
+  s.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "produit";

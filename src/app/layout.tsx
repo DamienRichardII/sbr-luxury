@@ -5,7 +5,11 @@ import { TopBar } from "@/components/layout/top-bar";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { Toaster } from "@/components/ui/toast";
+import { WhatsAppFloat } from "@/components/ui/whatsapp-float";
 import { siteConfig } from "@/data/site";
+import { getCatalog } from "@/lib/catalog";
+import { CatalogProvider } from "@/features/catalog/provider";
+import { ShopChrome } from "@/components/layout/shop-chrome";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -16,17 +20,19 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#080808" };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const products = await getCatalog();
   return (
     <html lang="fr">
       <body className="antialiased">
         <MotionConfig reducedMotion="user">
-          <a href="#contenu" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white">Aller au contenu</a>
-          <TopBar />
-          <Header />
-          <main id="contenu">{children}</main>
-          <Footer />
-          <Toaster />
+          <CatalogProvider products={products}>
+            <a href="#contenu" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white">Aller au contenu</a>
+            <ShopChrome top={<><TopBar /><Header /></>} bottom={<><Footer /><WhatsAppFloat /></>}>
+              <main id="contenu">{children}</main>
+            </ShopChrome>
+            <Toaster />
+          </CatalogProvider>
         </MotionConfig>
       </body>
     </html>

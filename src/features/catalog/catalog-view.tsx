@@ -73,6 +73,7 @@ export function CatalogView({ items, showCategoryFilter, initial, emptyHint }: {
         </div>
       </div>
 
+      <h2 className="sr-only">Produits</h2>
       {shown.length === 0 ? (
         <div className="grid place-items-center gap-3 rounded-[var(--radius-card)] bg-cream px-6 py-16 text-center">
           <PackageSearch className="size-10 text-muted" strokeWidth={1.2} aria-hidden />

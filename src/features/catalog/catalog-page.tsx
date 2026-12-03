@@ -1,5 +1,6 @@
 import { CatalogView, type CatalogInitial } from "./catalog-view";
 import { baseProducts, catalogRoutes } from "./routes";
+import { getCatalog } from "@/lib/catalog";
 
 type Params = Record<string, string | string[] | undefined>;
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
@@ -22,7 +23,7 @@ export async function CatalogPage({ routeKey, searchParams }: { routeKey: string
       </header>
       <CatalogView
         key={JSON.stringify(initial)}
-        items={baseProducts(route)}
+        items={baseProducts(route, await getCatalog())}
         showCategoryFilter={route.categoryFilter}
         initial={initial}
         emptyHint={route.key === "promotions" ? "Aucune promotion en cours. Revenez bientôt ou inscrivez-vous à la newsletter." : undefined}

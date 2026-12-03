@@ -2,12 +2,13 @@
 import Link from "next/link";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import type { CartLine } from "@/types";
-import { getProduct } from "@/data/products";
+import { useCatalog } from "@/features/catalog/provider";
 import { useCart } from "@/features/cart/store";
 import { ProductImage } from "@/components/ui/product-image";
 import { formatPrice } from "@/lib/utils";
 
 export function CartLineItem({ line, onNavigate }: { line: CartLine; onNavigate?: () => void }) {
+  const { getProduct } = useCatalog();
   const product = getProduct(line.slug);
   const { setQty, remove } = useCart();
   if (!product) return null;

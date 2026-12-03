@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Minus, Plus, ShoppingBag } from "lucide-react";
+import { MessageCircle, Minus, Plus, ShoppingBag } from "lucide-react";
 import type { Product } from "@/types";
 import { ProductGallery } from "./product-gallery";
 import { FavoriteButton } from "./favorite-button";
@@ -8,10 +8,13 @@ import { Button } from "@/components/ui/button";
 import { useCart } from "@/features/cart/store";
 import { useToast } from "@/components/ui/toast";
 import { siteConfig } from "@/data/site";
+import { useCatalog } from "@/features/catalog/provider";
+import { openWhatsApp, orderMessage } from "@/lib/whatsapp";
 import { cn, discountPercent, formatPrice } from "@/lib/utils";
 
 export function ProductDetail({ product }: { product: Product }) {
   const add = useCart((s) => s.add);
+  const { products } = useCatalog();
   const show = useToast((s) => s.show);
   const [color, setColor] = useState(product.colors?.[0]);
   const [size, setSize] = useState<string | undefined>();
@@ -23,6 +26,10 @@ export function ProductDetail({ product }: { product: Product }) {
     if (product.sizes?.length && !size) { setSizeError(true); return; }
     add(product.slug, { color, size, quantity: qty });
     show(`${product.name} ajouté au panier`);
+  };
+  const onOrderNow = () => {
+    if (product.sizes?.length && !size) { setSizeError(true); return; }
+    openWhatsApp(orderMessage([{ slug: product.slug, quantity: qty, color, size }], products, window.location.origin));
   };
   const opt = (on: boolean) => cn("min-h-11 min-w-11 rounded-full border px-4 text-sm transition-colors", on ? "border-ink bg-ink text-white" : "border-stone hover:border-ink");
 
@@ -64,9 +71,12 @@ export function ProductDetail({ product }: { product: Product }) {
           </Button>
           <FavoriteButton slug={product.slug} name={product.name} className="size-12 border border-stone" />
         </div>
+        <Button variant="outline" onClick={onOrderNow} disabled={!product.inStock} className="mt-3 w-full">
+          <MessageCircle className="size-4" aria-hidden /> Commander directement sur WhatsApp
+        </Button>
         <ul className="mt-8 space-y-1 border-t border-stone pt-5 text-sm text-muted">
           <li>{siteConfig.freeShippingLabel}</li>
-          <li>Paiement sécurisé</li>
+          <li>Commande et règlement via WhatsApp</li>
           <li>Service client 7j/7</li>
         </ul>
         {product.demo && <p className="mt-4 text-xs text-muted">Fiche de démonstration : prix, stock et visuels provisoires.</p>}

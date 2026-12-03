@@ -1,28 +1,31 @@
 "use client";
 import Image from "next/image";
 import { useState } from "react";
-import { ImageIcon } from "lucide-react";
+import { siteConfig } from "@/data/site";
 import { cn } from "@/lib/utils";
 
-/** Affiche l'image ; si le fichier est absent, un visuel neutre de remplacement (aucune image inventée). */
+/** Affiche l'image ; si le fichier est absent, une tuile de marque (logo en filigrane) — aucune image inventée. */
 export function ProductImage({
-  src, alt, sizes, priority, className, imgClassName, label,
+  src, alt, sizes, priority, className, imgClassName, label, fallback = "brand",
 }: {
   src?: string; alt: string; sizes: string; priority?: boolean; className?: string; imgClassName?: string; label?: string;
+  /** "brand" : tuile avec filigrane ; "none" : fond neutre sans contenu (bannières) */
+  fallback?: "brand" | "none";
 }) {
   const [failed, setFailed] = useState(!src);
   return (
     <div className={cn("relative overflow-hidden bg-stone", className)}>
       {failed ? (
         <div
-          role="img"
-          aria-label={alt}
-          className="absolute inset-0 grid place-items-center bg-gradient-to-br from-stone via-cream to-stone text-muted"
+          {...(alt ? { role: "img", "aria-label": alt } : { "aria-hidden": true })}
+          className="absolute inset-0 grid place-items-center bg-gradient-to-br from-stone via-cream to-stone"
         >
-          <div className="flex flex-col items-center gap-2 px-4 text-center">
-            <ImageIcon className="size-7 opacity-50" aria-hidden strokeWidth={1.25} />
-            {label && <span className="text-[0.7rem] uppercase tracking-[0.18em]">{label}</span>}
-          </div>
+          {fallback === "brand" && (
+            <div className="flex flex-col items-center gap-2 px-3 text-center">
+              <Image src={siteConfig.logo.src} alt="" width={siteConfig.logo.width} height={siteConfig.logo.height} sizes="120px" className="h-auto w-[34%] min-w-14 max-w-24 opacity-[0.16]" />
+              {label && <span className="text-[0.62rem] uppercase tracking-[0.2em] text-muted">{label}</span>}
+            </div>
+          )}
         </div>
       ) : (
         <Image

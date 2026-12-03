@@ -1,5 +1,4 @@
 import type { Product } from "@/types";
-import { products } from "@/data/products";
 
 export interface CatalogRoute {
   key: string;
@@ -22,4 +21,4 @@ export const catalogRoutes: Record<string, CatalogRoute> = {
   promotions: { key: "promotions", path: "/promotions", title: "Promotions", description: "Les offres en cours sur la boutique.", filter: (p) => !!p.compareAtPrice && p.compareAtPrice > p.price, categoryFilter: true },
 };
 
-export const baseProducts = (route: CatalogRoute) => products.filter(route.filter);
+export const baseProducts = (route: CatalogRoute, products: Product[]) => products.filter(route.filter);
