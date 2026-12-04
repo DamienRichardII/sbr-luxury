@@ -19,7 +19,7 @@ export default async function Page() {
           <p className="mt-2 text-sm text-muted">Un article spécifique ? Contacte-nous sur WhatsApp ou nos réseaux pour le précommander.</p>
           <ul className="mt-5 space-y-2">
             {socialLinks.map((s) => (
-              <li key={s.id}><a href={s.href} target="_blank" rel="noopener noreferrer" className="flex min-h-12 items-center gap-3 rounded-full border border-stone bg-white px-5 text-sm hover:border-ink"><SocialIcon id={s.id} className="size-5" />{s.label}</a></li>
+              <li key={s.id}><a href={s.href} target="_blank" rel="noopener noreferrer" className="flex min-h-12 items-center gap-3 rounded-full border border-stone bg-paper px-5 text-sm hover:border-ink"><SocialIcon id={s.id} className="size-5" />{s.label}</a></li>
             ))}
           </ul>
         </section>

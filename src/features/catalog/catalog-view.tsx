@@ -11,7 +11,7 @@ export interface CatalogInitial { categorie?: string; type?: string; tri?: Sort;
 
 const catLabels: Record<string, string> = { sacs: "Sacs", chaussures: "Chaussures", vetements: "Vêtements", accessoires: "Accessoires" };
 const chip = (on: boolean) =>
-  cn("min-h-11 shrink-0 rounded-full border px-4 text-sm transition-colors", on ? "border-ink bg-ink text-white" : "border-stone bg-white hover:border-ink");
+  cn("min-h-11 shrink-0 rounded-sm border px-4 text-sm transition-colors", on ? "border-ink bg-ink text-white" : "border-stone bg-paper hover:border-ink");
 
 export function CatalogView({ items, showCategoryFilter, initial, emptyHint }: { items: Product[]; showCategoryFilter?: boolean; initial: CatalogInitial; emptyHint?: string }) {
   const [categorie, setCategorie] = useState(initial.categorie ?? "");
@@ -62,7 +62,7 @@ export function CatalogView({ items, showCategoryFilter, initial, emptyHint }: {
             <span aria-live="polite" className="text-muted">{shown.length} produit{shown.length > 1 ? "s" : ""}</span>
             <label className="flex items-center gap-2">
               <span className="sr-only sm:not-sr-only">Trier par</span>
-              <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} className="h-11 rounded-full border border-stone bg-white px-3 text-base sm:text-sm">
+              <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} className="h-11 rounded-sm border border-stone bg-paper px-3 text-base sm:text-sm">
                 <option value="pertinence">Pertinence</option>
                 <option value="nouveautes">Nouveautés</option>
                 <option value="prix-asc">Prix croissant</option>
@@ -79,7 +79,7 @@ export function CatalogView({ items, showCategoryFilter, initial, emptyHint }: {
           <PackageSearch className="size-10 text-muted" strokeWidth={1.2} aria-hidden />
           <p className="font-serif text-2xl">Aucun produit pour le moment</p>
           <p className="max-w-sm text-sm text-muted">{emptyHint ?? "Modifiez vos filtres pour élargir la sélection."}</p>
-          {(categorie || type || inStock) && <button type="button" onClick={reset} className="min-h-11 rounded-full border border-ink px-5 text-sm">Réinitialiser les filtres</button>}
+          {(categorie || type || inStock) && <button type="button" onClick={reset} className="min-h-11 rounded-sm border border-ink px-5 text-sm">Réinitialiser les filtres</button>}
         </div>
       ) : (
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 xl:grid-cols-4">

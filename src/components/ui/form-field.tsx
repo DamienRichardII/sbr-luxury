@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-export const inputClass = "w-full rounded-xl border border-stone bg-white px-4 py-3 text-base outline-none transition-colors focus:border-ink aria-[invalid=true]:border-red-700";
+export const inputClass = "w-full rounded-sm border border-stone bg-paper px-4 py-3 text-base outline-none transition-colors focus:border-ink aria-[invalid=true]:border-red-700";
 export function Field({ id, label, error, children }: { id: string; label: string; error?: string; children: ReactNode }) {
   return (
     <div>

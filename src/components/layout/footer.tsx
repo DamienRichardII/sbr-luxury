@@ -40,14 +40,14 @@ export async function Footer() {
   return (
     <footer className="border-t border-stone bg-cream">
       <div className="mx-auto grid max-w-[var(--container-page)] gap-x-8 gap-y-2 px-4 py-12 sm:px-6 md:grid-cols-3 lg:grid-cols-[1fr_1fr_1fr_1fr_1.5fr] lg:py-14">
-        <div className="mb-6 md:mb-0"><Link href="/" aria-label="SBR Luxury — accueil" className="block w-24 lg:w-28"><Logo sizes="128px" /></Link></div>
+        <div className="mb-6 md:mb-0"><Link href="/" aria-label="SBR Luxury — accueil" className="block w-36 lg:w-40"><Logo sizes="160px" /></Link></div>
         <Links title="Liens utiles" items={footerLinks.useful} />
         <Links title="Aide" items={footerLinks.help} />
         <div className="py-4 md:py-0">
           <h2 className="mb-3 font-serif text-xl">Nous suivre</h2>
           <ul className="flex gap-3">
             {socialLinks.map((s) => (
-              <li key={s.id}><a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="grid size-11 place-items-center rounded-full bg-white shadow-soft transition-transform hover:scale-105"><SocialIcon id={s.id} className="size-5" /></a></li>
+              <li key={s.id}><a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="grid size-11 place-items-center rounded-full bg-paper shadow-soft transition-transform hover:scale-105"><SocialIcon id={s.id} className="size-5" /></a></li>
             ))}
           </ul>
           <p className="mt-3 text-sm font-medium">{socialHandle}</p>

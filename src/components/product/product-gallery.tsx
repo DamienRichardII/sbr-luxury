@@ -34,7 +34,7 @@ export function ProductGallery({ images, name, label }: { images: string[]; name
             </div>
           </div>
         )}
-        <span aria-hidden className="absolute bottom-3 right-3 grid size-10 place-items-center rounded-full bg-white/90 lg:opacity-0 lg:transition-opacity lg:group-hover:opacity-100"><ZoomIn className="size-4" /></span>
+        <span aria-hidden className="absolute bottom-3 right-3 grid size-10 place-items-center rounded-full bg-paper/90 lg:opacity-0 lg:transition-opacity lg:group-hover:opacity-100"><ZoomIn className="size-4" /></span>
       </div>
       <ul className="flex gap-2 lg:order-1 lg:flex-col">
         {images.map((src, i) => (

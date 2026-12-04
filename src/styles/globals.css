@@ -6,27 +6,28 @@
 
 /* Design tokens centralisés */
 @theme {
-  --color-ink: #080808;
+  --color-ink: #1f1c19;
   --color-white: #ffffff;
-  --color-cream: #f7f5f2;
-  --color-stone: #eae8e5;
-  --color-muted: #6b6b6b; /* #777 assombri légèrement pour le contraste AA sur blanc cassé */
+  --color-cream: #f6f2ec;
+  --color-paper: #fbf9f5;
+  --color-stone: #e6dfd5;
+  --color-muted: #6a625a; /* #777 assombri légèrement pour le contraste AA sur blanc cassé */
   --font-serif: "Cormorant Garamond", "Times New Roman", serif;
   --font-sans: "Inter Variable", system-ui, sans-serif;
-  --radius-card: 0.875rem;
-  --shadow-soft: 0 6px 24px -10px rgb(0 0 0 / 0.18);
+  --radius-card: 0.125rem;
+  --shadow-soft: 0 4px 18px -12px rgb(31 28 25 / 0.2);
   --container-page: 90rem;
 }
 
 @layer base {
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   body {
-    background: var(--color-white);
+    background: var(--color-cream);
     color: var(--color-ink);
     font-family: var(--font-sans);
     overflow-x: clip;
   }
-  h1, h2, h3 { font-family: var(--font-serif); font-weight: 500; letter-spacing: -0.01em; }
+  h1, h2, h3 { font-family: var(--font-serif); font-weight: 400; letter-spacing: 0; }
   :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
   .on-dark :focus-visible { outline-color: #fff; }
   @media (prefers-reduced-motion: reduce) {

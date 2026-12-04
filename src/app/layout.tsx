@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   openGraph: { siteName: siteConfig.name, locale: "fr_FR", type: "website" },
   alternates: { canonical: "/" },
 };
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#080808" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#f6f2ec" };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const [products, settings] = await Promise.all([getCatalog(), getSettings()]);
@@ -30,7 +30,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <MotionConfig reducedMotion="user">
           <SettingsProvider settings={settings}>
           <CatalogProvider products={products}>
-            <a href="#contenu" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white">Aller au contenu</a>
+            <a href="#contenu" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-sm focus:bg-ink focus:px-4 focus:py-2 focus:text-white">Aller au contenu</a>
             <ShopChrome top={<><TopBar /><Header /></>} bottom={<><Footer /><WhatsAppFloat /></>}>
               <main id="contenu">{children}</main>
             </ShopChrome>

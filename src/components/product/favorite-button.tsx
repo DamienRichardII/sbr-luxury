@@ -17,7 +17,7 @@ export function FavoriteButton({ slug, name, className }: { slug: string; name: 
       aria-pressed={active}
       aria-label={active ? `Retirer ${name} des favoris` : `Ajouter ${name} aux favoris`}
       onClick={() => show(toggle(slug) ? "Ajouté aux favoris" : "Retiré des favoris")}
-      className={cn("grid size-11 place-items-center rounded-full bg-white/90 text-ink backdrop-blur transition-colors hover:bg-white", className)}
+      className={cn("grid size-11 place-items-center rounded-full bg-paper/90 text-ink backdrop-blur transition-colors hover:bg-paper", className)}
     >
       <motion.span key={String(active)} initial={{ scale: 0.7 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 500, damping: 14 }}>
         <Heart className={cn("size-5", active && "fill-ink")} strokeWidth={1.5} aria-hidden />

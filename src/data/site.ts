@@ -16,11 +16,11 @@ export const siteConfig = {
   contactEmail: "sbrluxury@outlook.fr",
   /** Logo officiel : png transparent (header, footer) et version « carte » crème (hero) */
   logo: {
-    src: "/logos/sbr-luxury.png", width: 1428, height: 1578,
-    plateSrc: "/logos/sbr-luxury-plate.png", plateWidth: 1392, plateHeight: 1542,
+    src: "/logos/sbr-luxury.png", width: 1538, height: 508,
+    lightSrc: "/logos/sbr-luxury-cream.png",
   },
   /** Image de fond du hero (optionnelle) : déposer public/images/hero/hero.jpg */
-  heroImage: "/images/hero/hero.jpg",
+  heroImage: "/images/hero/silk.jpg",
   editorialImage: "/images/editorial/banner.jpg",
 } as const;
 

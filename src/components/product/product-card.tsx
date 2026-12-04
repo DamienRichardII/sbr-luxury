@@ -27,7 +27,7 @@ export function ProductCard({ product, priority }: { product: Product; priority?
   };
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-[var(--radius-card)] bg-white shadow-soft ring-1 ring-stone">
+    <article className="group flex flex-col overflow-hidden rounded-[var(--radius-card)] bg-paper shadow-soft ring-1 ring-stone">
       <div className="relative">
         <Link href={href} aria-label={product.name} className="block">
           <ProductImage
@@ -41,10 +41,10 @@ export function ProductCard({ product, priority }: { product: Product; priority?
           />
         </Link>
         {pct > 0 && (
-          <span className="absolute left-3 top-3 rounded-full bg-ink px-2.5 py-1 text-[0.7rem] font-medium tracking-wide text-white">-{pct}%</span>
+          <span className="absolute left-3 top-3 rounded-sm bg-ink px-2.5 py-1 text-[0.7rem] font-medium tracking-wide text-white">-{pct}%</span>
         )}
         {!product.inStock && (
-          <span className="absolute bottom-3 left-3 rounded-full bg-white/90 px-2.5 py-1 text-[0.7rem] font-medium">Épuisé</span>
+          <span className="absolute bottom-3 left-3 rounded-sm bg-paper/90 px-2.5 py-1 text-[0.7rem] font-medium">Épuisé</span>
         )}
         <FavoriteButton slug={product.slug} name={product.name} className="absolute right-2 top-2" />
       </div>
@@ -63,7 +63,7 @@ export function ProductCard({ product, priority }: { product: Product; priority?
           onClick={onAdd}
           disabled={!product.inStock}
           aria-label={`Ajouter ${product.name} au panier`}
-          className="grid size-11 shrink-0 place-items-center rounded-xl bg-ink text-white transition-transform duration-200 hover:scale-105 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
+          className="grid size-11 shrink-0 place-items-center rounded-sm bg-ink text-white transition-transform duration-200 hover:scale-105 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
         >
           <ShoppingBag className="size-[1.15rem]" strokeWidth={1.5} aria-hidden />
         </button>

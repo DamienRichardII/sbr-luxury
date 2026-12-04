@@ -21,7 +21,7 @@ export function TopBar() {
   }, [messages.length]);
   const M = messages[i % messages.length]!;
   return (
-    <section aria-label="Informations boutique" className="on-dark bg-ink text-white">
+    <section aria-label="Informations boutique" className="border-b border-stone bg-stone/60 text-ink">
       <div className="mx-auto flex h-10 max-w-[var(--container-page)] items-center justify-between gap-4 px-4 text-xs sm:px-6">
         {/* Mobile : un message à la fois, jamais coupé */}
         <div className="relative h-full flex-1 overflow-hidden md:hidden" aria-live="off">
@@ -42,9 +42,9 @@ export function TopBar() {
           ))}
         </ul>
         <div className="hidden items-center gap-3 md:flex">
-          <span className="text-white/70">Suis-nous :</span>
+          <span className="text-muted">Suis-nous :</span>
           {socialLinks.map((s) => (
-            <a key={s.id} href={s.href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:text-white/70">
+            <a key={s.id} href={s.href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:text-muted">
               <SocialIcon id={s.id} className="size-3.5" /> <span className="hidden lg:inline">{s.label}</span>
               <span className="sr-only lg:hidden">{s.label}</span>
             </a>

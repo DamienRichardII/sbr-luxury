@@ -32,7 +32,7 @@ export function ProductDetail({ product }: { product: Product }) {
     if (product.sizes?.length && !size) { setSizeError(true); return; }
     placeOrder([{ slug: product.slug, quantity: qty, color, size }], products, settings);
   };
-  const opt = (on: boolean) => cn("min-h-11 min-w-11 rounded-full border px-4 text-sm transition-colors", on ? "border-ink bg-ink text-white" : "border-stone hover:border-ink");
+  const opt = (on: boolean) => cn("min-h-11 min-w-11 rounded-sm border px-4 text-sm transition-colors", on ? "border-ink bg-ink text-white" : "border-stone hover:border-ink");
 
   return (
     <div className="grid gap-8 lg:grid-cols-2 lg:gap-14">
@@ -43,7 +43,7 @@ export function ProductDetail({ product }: { product: Product }) {
         <p className="mt-3 flex flex-wrap items-baseline gap-3 text-2xl font-semibold">
           {formatPrice(product.price)}
           {product.compareAtPrice && <s className="text-base font-normal text-muted">{formatPrice(product.compareAtPrice)}</s>}
-          {pct > 0 && <span className="rounded-full bg-ink px-2.5 py-1 text-xs font-medium text-white">-{pct}%</span>}
+          {pct > 0 && <span className="rounded-sm bg-ink px-2.5 py-1 text-xs font-medium text-white">-{pct}%</span>}
         </p>
         <p className="mt-5 max-w-prose text-[0.95rem] leading-relaxed text-ink/80">{product.description}</p>
 
@@ -62,7 +62,7 @@ export function ProductDetail({ product }: { product: Product }) {
         )}
 
         <div className="mt-8 flex flex-wrap items-center gap-3">
-          <div className="inline-flex items-center rounded-full border border-stone" role="group" aria-label="Quantité">
+          <div className="inline-flex items-center rounded-sm border border-stone" role="group" aria-label="Quantité">
             <button type="button" aria-label="Diminuer la quantité" disabled={qty <= 1} onClick={() => setQty(qty - 1)} className="grid size-12 place-items-center disabled:opacity-40"><Minus className="size-4" /></button>
             <span className="min-w-8 text-center tabular-nums" aria-live="polite">{qty}</span>
             <button type="button" aria-label="Augmenter la quantité" disabled={qty >= 20} onClick={() => setQty(qty + 1)} className="grid size-12 place-items-center disabled:opacity-40"><Plus className="size-4" /></button>

@@ -27,7 +27,7 @@ export function Sheet({
             <Dialog.Content asChild forceMount aria-describedby={undefined}>
               <motion.div
                 className={cn(
-                  "fixed z-[70] flex flex-col bg-white shadow-2xl outline-none",
+                  "fixed z-[70] flex flex-col bg-paper shadow-2xl outline-none",
                   side === "left" && "inset-y-0 left-0 w-[min(88vw,24rem)]",
                   side === "right" && "inset-y-0 right-0 w-[min(94vw,26rem)]",
                   side === "top" && "inset-x-0 top-0 max-h-[100dvh]",

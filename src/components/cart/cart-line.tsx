@@ -34,7 +34,7 @@ export function CartLineItem({ line, onNavigate }: { line: CartLine; onNavigate?
           </button>
         </div>
         <div className="mt-auto flex items-center justify-between pt-2">
-          <div className="inline-flex items-center rounded-full border border-stone">
+          <div className="inline-flex items-center rounded-sm border border-stone">
             <button type="button" className="grid size-10 place-items-center disabled:opacity-40" aria-label="Diminuer la quantité" disabled={line.quantity <= 1} onClick={() => setQty(line.key, line.quantity - 1)}>
               <Minus className="size-4" />
             </button>

@@ -14,7 +14,7 @@ export async function CategoryCards() {
         {categories.map((c, i) => (
           <li key={c.slug} className="w-[62vw] max-w-72 shrink-0 snap-start scroll-ml-4 sm:w-auto sm:max-w-none">
             <Reveal delay={i * 0.07} className="h-full">
-              <Link href={c.href} className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] bg-white shadow-soft ring-1 ring-stone transition-shadow duration-300 hover:shadow-[0_14px_36px_-14px_rgb(0_0_0/0.3)]">
+              <Link href={c.href} className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] bg-paper shadow-soft ring-1 ring-stone transition-shadow duration-300 hover:shadow-[0_14px_36px_-14px_rgb(0_0_0/0.3)]">
                 <ProductImage
                   src={categoryImages[c.slug] ?? c.image} alt="" label="Photo à venir"
                   sizes="(min-width:1024px) 19vw, (min-width:640px) 31vw, 62vw"

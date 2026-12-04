@@ -15,7 +15,7 @@ import { useFavorites } from "@/features/favorites/store";
 import { useHydrated } from "@/hooks/use-hydrated";
 import { cn } from "@/lib/utils";
 
-const iconBtn = "relative grid size-11 place-items-center rounded-full transition-colors hover:bg-cream";
+const iconBtn = "relative grid size-11 place-items-center rounded-full transition-colors hover:bg-stone";
 
 function Badge({ n }: { n: number }) {
   if (!n) return null;
@@ -54,8 +54,8 @@ export function Header() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 border-b bg-white transition-[background-color,box-shadow,border-color] duration-300",
-        scrolled ? "border-stone bg-white/90 shadow-[0_8px_24px_-18px_rgb(0_0_0/0.35)] backdrop-blur-md" : "border-transparent",
+        "sticky top-0 z-50 border-b bg-cream transition-[background-color,box-shadow,border-color] duration-300",
+        scrolled ? "border-stone bg-cream/90 shadow-[0_8px_24px_-18px_rgb(0_0_0/0.35)] backdrop-blur-md" : "border-transparent",
       )}
     >
       <div className="mx-auto grid h-16 max-w-[var(--container-page)] grid-cols-[1fr_auto_1fr] items-center px-2 sm:px-4 lg:flex lg:h-20 lg:gap-6 lg:px-6">
@@ -66,7 +66,7 @@ export function Header() {
         </div>
 
         <Link href="/" aria-label="SBR Luxury — accueil" className="justify-self-center lg:justify-self-auto">
-          <Logo className={cn("w-auto transition-[height] duration-300", scrolled ? "h-11 lg:h-12" : "h-12 lg:h-14")} priority sizes="120px" />
+          <Logo className={cn("w-auto transition-[height] duration-300", scrolled ? "h-8 lg:h-9" : "h-9 lg:h-10")} priority sizes="130px" />
         </Link>
 
         <nav aria-label="Navigation principale" className="hidden flex-1 justify-center lg:flex" onMouseLeave={() => setHovered(null)}>
@@ -96,11 +96,11 @@ export function Header() {
                     {item.children && open && (
                       <motion.ul
                         initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 4 }} transition={{ duration: 0.18 }}
-                        className="absolute left-1/2 top-full z-10 min-w-52 -translate-x-1/2 rounded-xl border border-stone bg-white p-2 shadow-soft"
+                        className="absolute left-1/2 top-full z-10 min-w-52 -translate-x-1/2 rounded-sm border border-stone bg-paper p-2 shadow-soft"
                       >
                         {item.children.map((c) => (
                           <li key={c.href}>
-                            <Link href={c.href} onClick={() => setHovered(null)} className="block rounded-lg px-3 py-2 text-sm hover:bg-cream">{c.label}</Link>
+                            <Link href={c.href} onClick={() => setHovered(null)} className="block rounded-lg px-3 py-2 text-sm hover:bg-stone">{c.label}</Link>
                           </li>
                         ))}
                       </motion.ul>

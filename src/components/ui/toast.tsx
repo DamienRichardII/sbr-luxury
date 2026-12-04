@@ -39,7 +39,7 @@ export function Toaster() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 8 }}
             transition={{ duration: 0.25 }}
-            className="pointer-events-auto flex max-w-sm items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm text-white shadow-lg"
+            className="pointer-events-auto flex max-w-sm items-center gap-2 rounded-sm bg-ink px-5 py-3 text-sm text-white shadow-lg"
           >
             <Check className="size-4 shrink-0" aria-hidden /> {message}
           </motion.div>

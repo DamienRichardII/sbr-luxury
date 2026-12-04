@@ -4,12 +4,12 @@ import { cn } from "@/lib/utils";
 
 type Variant = "solid" | "outline" | "outline-light" | "light";
 const base =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-sm font-medium tracking-wide transition-[background-color,color,border-color,transform,box-shadow] duration-300 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-none px-7 text-xs font-normal uppercase tracking-[0.18em] transition-[background-color,color,border-color,transform,box-shadow] duration-300 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50";
 const variants: Record<Variant, string> = {
-  solid: "bg-ink text-white hover:bg-white hover:text-ink border border-ink hover:shadow-soft",
-  outline: "border border-ink/80 text-ink hover:bg-ink hover:text-white",
-  "outline-light": "border border-white/80 text-white hover:bg-white hover:text-ink",
-  light: "border border-white bg-white text-ink hover:bg-transparent hover:text-white",
+  solid: "bg-ink text-cream hover:bg-transparent hover:text-ink border border-ink",
+  outline: "border border-ink/70 text-ink hover:bg-ink hover:text-cream",
+  "outline-light": "border border-cream/80 text-cream hover:bg-cream hover:text-ink",
+  light: "border border-cream bg-cream text-ink hover:bg-transparent hover:text-cream",
 };
 
 export function buttonClass(variant: Variant = "solid", className?: string) {

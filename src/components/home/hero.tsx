@@ -23,9 +23,9 @@ export function Hero() {
   }, []);
 
   return (
-    <section aria-label="SBR Luxury" className="on-dark relative isolate flex h-[min(82svh,880px)] min-h-[34rem] items-center justify-center overflow-hidden bg-ink">
+    <section aria-label="SBR Luxury" className="on-dark relative isolate flex h-[min(78svh,820px)] min-h-[32rem] items-center justify-center overflow-hidden bg-[#cbbfae]">
       {/* Fond : gradient éditorial noir / beige, remplacé par la vraie photo si présente */}
-      <div aria-hidden className="absolute inset-0 -z-20 bg-[radial-gradient(120%_90%_at_75%_20%,#d9cfc2_0%,#6f655b_32%,#1a1816_62%,#080808_100%)]" />
+      <div aria-hidden className="absolute inset-0 -z-20 bg-[radial-gradient(120%_90%_at_50%_30%,#e4dacb_0%,#cbbfae_100%)]" />
       {imgOk && (
         <motion.div aria-hidden className="absolute -inset-y-8 inset-x-0 -z-10" style={desktop ? { y } : undefined}>
           <Image
@@ -39,16 +39,16 @@ export function Hero() {
           />
         </motion.div>
       )}
-      <div aria-hidden className="absolute inset-0 -z-[5] bg-gradient-to-b from-ink/55 via-ink/35 to-ink/60" />
+      <div aria-hidden className="absolute inset-0 -z-[5] bg-[#4a4036]/30" />
 
-      <div className="flex w-full flex-col items-center gap-8 px-5 sm:gap-10">
+      <div className="flex w-full flex-col items-center gap-10 px-5 sm:gap-12">
         <motion.h1
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="drop-shadow-[0_20px_50px_rgb(0_0_0/0.45)]"
+          className="drop-shadow-[0_2px_24px_rgb(60_50_40/0.35)]"
         >
-          <Logo variant="plate" priority sizes="(min-width:1024px) 420px, 70vw" className="h-[min(clamp(15rem,46svh,27rem),86vw)] w-auto" />
+          <Logo variant="light" priority sizes="(min-width:1024px) 640px, 86vw" className="w-[min(86vw,40rem)]" />
         </motion.h1>
         <motion.div
           initial={{ opacity: 0, y: 16 }}
