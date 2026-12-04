@@ -1,15 +1,20 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { ChevronDown, Heart, User } from "lucide-react";
 import { Sheet } from "@/components/ui/sheet";
 import { SocialIcon } from "@/components/ui/social-link";
-import { mainNav } from "@/data/navigation";
-import { socialLinks } from "@/data/site";
+import { buildMainNav } from "@/data/navigation";
+import { useCatalog } from "@/features/catalog/provider";
+import { useSettings } from "@/features/settings/provider";
+import { socialLinksFor } from "@/lib/settings-shared";
 import { cn } from "@/lib/utils";
 
 export function MobileMenu({ open, onOpenChange, isActive }: { open: boolean; onOpenChange: (o: boolean) => void; isActive: (h: string) => boolean }) {
   const [expanded, setExpanded] = useState<string | null>(null);
+  const { products } = useCatalog();
+  const mainNav = useMemo(() => buildMainNav(products), [products]);
+  const socialLinks = socialLinksFor(useSettings());
   const close = () => onOpenChange(false);
   const row = "flex min-h-12 w-full items-center justify-between px-5 text-left font-serif text-2xl";
   return (

@@ -47,23 +47,34 @@ Le numéro est dans `src/data/site.ts` (`siteConfig.whatsapp`). Le panier, la fi
 Les noms de produits de la maquette citent des marques tierces (maisons de luxe, Nike…). Ils n'ont **pas** été repris : le catalogue utilise des intitulés génériques. Ne pas présenter d'articles comme authentiques ou de marque sans justificatif.
 
 
-## Administration du catalogue (Supabase)
+## Administration (Supabase) — `/admin`
 
-La cheffe de projet gère les produits, prix, stocks et photos depuis **`/admin`** (e-mail + mot de passe). Contact pro du site : sbrluxury@outlook.fr.
+La cheffe de projet gère le site depuis **`/admin`** (e-mail + mot de passe), sans toucher au code. Contact pro : sbrluxury@outlook.fr.
+
+### Sections
+- **Tableau de bord** : chiffres clés (produits, ruptures, commandes à confirmer) et raccourcis.
+- **Produits** : ajout, modification, duplication, suppression, photos (réordonnables), prix, ancien prix, stock, tailles, couleurs, visibilité.
+- **Promotions et collections** : remise en lot (%) avec date de fin (le prix normal revient tout seul), best sellers, nouveautés.
+- **Accueil et visuels** : photo principale, bannière éditoriale (photo, titre, bouton), photos des 5 catégories.
+- **Pages de texte** : FAQ, notre histoire, CGV, retours, livraison, confidentialité (aperçu avant publication). Sans texte enregistré, la page affiche son texte par défaut.
+- **Réglages du site** : numéro WhatsApp, e-mail, texte de livraison, 3 messages de la barre du haut, réseaux sociaux.
+- **Commandes** : chaque clic sur « Commander sur WhatsApp » enregistre la commande (référence SBR-XXXXX incluse dans le message) ; statuts À confirmer / Payée / Expédiée / Annulée, nom, téléphone, note.
 
 ### Mise en route (une seule fois)
 1. Créer un projet sur supabase.com.
-2. *SQL Editor* : coller et exécuter `supabase/migration.sql` (tables, règles de sécurité RLS, bucket photos `product-images`).
-3. *Authentication > Users > Add user* : créer le compte de la cheffe de projet (e-mail + mot de passe). Puis désactiver « Allow new users to sign up » (Sign In / Providers).
-4. Autoriser ce compte comme administrateur (SQL Editor) :
+2. *SQL Editor* : exécuter `supabase/migration.sql`, **puis** `supabase/migration-2.sql` (droits d'accès, réglages, pages, commandes, promotions). Les deux peuvent être relancés sans risque.
+3. *Authentication > Users > Add user* : créer le compte de la cheffe de projet (e-mail + mot de passe, « Auto Confirm User » coché). Désactiver « Allow new users to sign up ».
+4. L'autoriser comme administrateur (SQL Editor) :
    `insert into public.admin_users (user_id) select id from auth.users where email = 'email-de-la-cheffe@exemple.com';`
 5. Sur Vercel (*Settings > Environment Variables*), puis redéployer :
    - `NEXT_PUBLIC_SUPABASE_URL` (Project Settings > API > Project URL)
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY` (clé « anon / publishable », publique par conception et protégée par RLS)
+   - `NEXT_PUBLIC_SITE_URL` (adresse publique du site)
    - ne jamais utiliser la clé `service_role` dans le site.
 
 ### Fonctionnement
-- Sans variables Supabase : le site affiche les produits de démonstration (`src/data/products.ts`).
-- Avec Supabase : seuls les produits réels et publiés s'affichent (catalogue vide = aucun produit fictif). Chaque enregistrement dans l'admin rafraîchit la boutique immédiatement (sinon cache de 60 s).
-- Les photos sont redimensionnées (1600 px max) avant envoi.
-- Les produits créés dans l'admin émettent les données structurées Product (SEO).
+- Sans variables Supabase : le site affiche les produits de démonstration et les réglages par défaut.
+- Avec Supabase : seuls les produits réels et publiés s'affichent. Chaque enregistrement dans l'admin rafraîchit immédiatement la boutique (sinon cache de 60 s).
+- Les menus (sous-catégories) sont générés depuis le catalogue réel.
+- Les photos sont redimensionnées avant envoi (Supabase Storage, bucket `product-images`).
+- Les commandes sont enregistrées sans nom ni coordonnées (ceux-ci sont ajoutés à la main dans l'admin après l'échange WhatsApp).

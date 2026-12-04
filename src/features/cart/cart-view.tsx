@@ -6,7 +6,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { cartSubtotal, useCart } from "./store";
 import { useHydrated } from "@/hooks/use-hydrated";
 import { useCatalog } from "@/features/catalog/provider";
-import { siteConfig } from "@/data/site";
+import { useSettings } from "@/features/settings/provider";
 import { formatPrice } from "@/lib/utils";
 
 export function CartView() {
@@ -14,6 +14,7 @@ export function CartView() {
   const lines = useCart((s) => s.lines);
   const clear = useCart((s) => s.clear);
   const { products } = useCatalog();
+  const settings = useSettings();
   if (!hydrated) return <div className="h-64 animate-pulse rounded-[var(--radius-card)] bg-cream" aria-busy="true" />;
   if (lines.length === 0)
     return (
@@ -31,7 +32,7 @@ export function CartView() {
       </div>
       <aside aria-label="Récapitulatif" className="space-y-4 rounded-[var(--radius-card)] bg-cream p-6 lg:sticky lg:top-28">
         <div className="flex justify-between"><span>Sous-total</span><span className="font-semibold">{formatPrice(cartSubtotal(lines, products))}</span></div>
-        <p className="flex items-start gap-2 text-sm text-muted"><Truck className="mt-0.5 size-4 shrink-0" aria-hidden />{siteConfig.freeShippingLabel}. Délais à confirmer.</p>
+        <p className="flex items-start gap-2 text-sm text-muted"><Truck className="mt-0.5 size-4 shrink-0" aria-hidden />{settings.freeShippingLabel}. Délais à confirmer.</p>
         <CheckoutCTA />
         <ButtonLink href="/best-sellers" variant="outline" className="w-full">Continuer mes achats</ButtonLink>
       </aside>

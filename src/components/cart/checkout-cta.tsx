@@ -3,19 +3,21 @@ import { MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/features/cart/store";
 import { useCatalog } from "@/features/catalog/provider";
-import { orderMessage, openWhatsApp } from "@/lib/whatsapp";
+import { useSettings } from "@/features/settings/provider";
+import { placeOrder } from "@/lib/orders";
 
 /** CTA de commande : envoie le panier récapitulé à SBR Luxury sur WhatsApp. */
 export function CheckoutCTA({ className }: { className?: string }) {
   const lines = useCart((s) => s.lines);
   const { products } = useCatalog();
+  const settings = useSettings();
   return (
     <div className={className}>
       <Button
         className="w-full"
         disabled={lines.length === 0}
         aria-describedby="checkout-note"
-        onClick={() => openWhatsApp(orderMessage(lines, products, window.location.origin))}
+        onClick={() => placeOrder(lines, products, settings)}
       >
         <MessageCircle className="size-4" aria-hidden /> Commander sur WhatsApp
       </Button>

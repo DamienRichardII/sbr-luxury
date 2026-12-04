@@ -1,12 +1,11 @@
 import "server-only";
 import { cache } from "react";
-import { createClient } from "@supabase/supabase-js";
 import type { Product } from "@/types";
 import { products as demoProducts } from "@/data/products";
 import { rowToProduct, type ProductRow } from "@/lib/catalog-shared";
+import { publicClient, supabaseConfigured } from "@/lib/supabase/public";
 
-export const supabaseConfigured = () =>
-  !!process.env.NEXT_PUBLIC_SUPABASE_URL && !!process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+export { supabaseConfigured };
 
 /**
  * Catalogue de la boutique.
@@ -17,11 +16,7 @@ export const supabaseConfigured = () =>
 export const getCatalog = cache(async (): Promise<Product[]> => {
   if (!supabaseConfigured()) return demoProducts;
   try {
-    const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
-      auth: { persistSession: false },
-      global: { fetch: (input, init) => fetch(input, { ...init, next: { revalidate: 60, tags: ["catalog"] } }) },
-    });
-    const { data, error } = await supabase
+    const { data, error } = await publicClient(["catalog"])
       .from("products")
       .select("*")
       .eq("published", true)

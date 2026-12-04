@@ -1,6 +1,6 @@
 import type { CartLine } from "@/types";
 import type { Product } from "@/types";
-import { whatsappUrl } from "@/data/site";
+import { waUrl } from "@/lib/settings-shared";
 import { formatPrice } from "@/lib/utils";
 
 interface Item { slug: string; quantity: number; color?: string; size?: string }
@@ -14,10 +14,10 @@ const itemLine = (it: Item, i: number, origin: string, products: Product[]) => {
 };
 
 /** Message de commande prérempli (WhatsApp est le canal de commande et de paiement). */
-export function orderMessage(items: (Item | CartLine)[], products: Product[], origin = ""): string {
+export function orderMessage(items: (Item | CartLine)[], products: Product[], origin = "", ref = ""): string {
   const total = items.reduce((s, it) => s + (products.find((x) => x.slug === it.slug)?.price ?? 0) * it.quantity, 0);
   return [
-    "Bonjour SBR Luxury, je souhaite passer commande :",
+    `Bonjour SBR Luxury, je souhaite passer commande${ref ? ` (réf. ${ref})` : ""} :`,
     "",
     ...items.map((it, i) => itemLine(it, i, origin, products)),
     "",
@@ -31,8 +31,8 @@ export function orderMessage(items: (Item | CartLine)[], products: Product[], or
 }
 
 /** Ouvre WhatsApp (nouvel onglet ; repli sur la même fenêtre si le navigateur bloque). */
-export function openWhatsApp(text: string) {
-  const url = whatsappUrl(text);
+export function openWhatsApp(text: string, whatsappNumber: string) {
+  const url = waUrl({ whatsappNumber }, text);
   const w = window.open(url, "_blank", "noopener,noreferrer");
   if (!w) window.location.href = url;
 }

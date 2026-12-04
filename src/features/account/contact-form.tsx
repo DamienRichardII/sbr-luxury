@@ -7,13 +7,15 @@ import { Field, inputClass } from "@/components/ui/form-field";
 import { Button } from "@/components/ui/button";
 import { contactSchema, type ContactValues } from "@/lib/schemas";
 import { openWhatsApp } from "@/lib/whatsapp";
+import { useSettings } from "@/features/settings/provider";
 
 /** Le message est validé puis ouvert dans WhatsApp, prêt à être envoyé à SBR Luxury. */
 export function ContactForm() {
+  const { whatsappNumber } = useSettings();
   const [sent, setSent] = useState(false);
   const { register, handleSubmit, reset, formState: { errors } } = useForm<ContactValues>({ resolver: zodResolver(contactSchema) });
   const onSubmit = (v: ContactValues) => {
-    openWhatsApp(`Bonjour SBR Luxury,\n${v.message}\n\n${v.name}\n${v.email}`);
+    openWhatsApp(`Bonjour SBR Luxury,\n${v.message}\n\n${v.name}\n${v.email}`, whatsappNumber);
     setSent(true);
     reset();
   };

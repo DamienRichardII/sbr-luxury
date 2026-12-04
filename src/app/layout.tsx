@@ -9,6 +9,8 @@ import { WhatsAppFloat } from "@/components/ui/whatsapp-float";
 import { siteConfig } from "@/data/site";
 import { getCatalog } from "@/lib/catalog";
 import { CatalogProvider } from "@/features/catalog/provider";
+import { SettingsProvider } from "@/features/settings/provider";
+import { getSettings } from "@/lib/settings";
 import { ShopChrome } from "@/components/layout/shop-chrome";
 
 export const metadata: Metadata = {
@@ -21,11 +23,12 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#080808" };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const products = await getCatalog();
+  const [products, settings] = await Promise.all([getCatalog(), getSettings()]);
   return (
     <html lang="fr">
       <body className="antialiased">
         <MotionConfig reducedMotion="user">
+          <SettingsProvider settings={settings}>
           <CatalogProvider products={products}>
             <a href="#contenu" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white">Aller au contenu</a>
             <ShopChrome top={<><TopBar /><Header /></>} bottom={<><Footer /><WhatsAppFloat /></>}>
@@ -33,6 +36,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             </ShopChrome>
             <Toaster />
           </CatalogProvider>
+          </SettingsProvider>
         </MotionConfig>
       </body>
     </html>

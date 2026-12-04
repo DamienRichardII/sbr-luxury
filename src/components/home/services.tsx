@@ -2,12 +2,15 @@ import { MessageCircle, Send, User, ArrowRight } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import { SocialIcon } from "@/components/ui/social-link";
-import { socialLinks, whatsappUrl } from "@/data/site";
+import { getSettings } from "@/lib/settings";
+import { GREETING, socialLinksFor, waUrl } from "@/lib/settings-shared";
 
 const card = "flex h-full flex-col gap-4 rounded-[var(--radius-card)] border border-stone bg-white/60 p-6 sm:flex-row sm:items-start";
 const iconWrap = "grid size-14 shrink-0 place-items-center rounded-full bg-stone";
 
-export function Services() {
+export async function Services() {
+  const settings = await getSettings();
+  const socialLinks = socialLinksFor(settings);
   return (
     <section aria-labelledby="srv-title" className="bg-cream py-10 lg:py-14">
       <h2 id="srv-title" className="sr-only">Espace client et services</h2>
@@ -28,7 +31,7 @@ export function Services() {
             <div className="flex flex-1 flex-col items-start">
               <h3 className="text-xl">Messagerie</h3>
               <p className="mt-1 text-sm text-muted">Une question ? Discutez avec notre équipe en direct sur WhatsApp !</p>
-              <ButtonLink href={whatsappUrl("Bonjour SBR Luxury, j'ai une question.")} target="_blank" rel="noopener noreferrer" variant="outline" className="mt-4">Ouvrir la messagerie <ArrowRight className="size-4" aria-hidden /></ButtonLink>
+              <ButtonLink href={waUrl(settings, GREETING)} target="_blank" rel="noopener noreferrer" variant="outline" className="mt-4">Ouvrir la messagerie <ArrowRight className="size-4" aria-hidden /></ButtonLink>
             </div>
           </div>
         </Reveal>

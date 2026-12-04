@@ -6,12 +6,13 @@ import { CartLineItem } from "./cart-line";
 import { CheckoutCTA } from "./checkout-cta";
 import { cartSubtotal, useCart } from "@/features/cart/store";
 import { useCatalog } from "@/features/catalog/provider";
-import { siteConfig } from "@/data/site";
+import { useSettings } from "@/features/settings/provider";
 import { formatPrice } from "@/lib/utils";
 
 export function MiniCart() {
   const { lines, open, setOpen } = useCart();
   const { products } = useCatalog();
+  const settings = useSettings();
   const close = () => setOpen(false);
   return (
     <Sheet open={open} onOpenChange={setOpen} title="Mon panier">
@@ -28,7 +29,7 @@ export function MiniCart() {
           </ul>
           <div className="space-y-3 border-t border-stone bg-cream p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
             <div className="flex justify-between text-sm"><span>Sous-total</span><span className="font-semibold">{formatPrice(cartSubtotal(lines, products))}</span></div>
-            <p className="text-xs text-muted">{siteConfig.freeShippingLabel}. Taxes incluses.</p>
+            <p className="text-xs text-muted">{settings.freeShippingLabel}. Taxes incluses.</p>
             <ButtonLink href="/panier" variant="outline" className="w-full" onClick={close}>Voir le panier</ButtonLink>
             <CheckoutCTA />
           </div>

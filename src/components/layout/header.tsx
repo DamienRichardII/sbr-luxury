@@ -1,14 +1,15 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ChevronDown, Heart, Menu, Search, ShoppingBag, User } from "lucide-react";
 import { Logo } from "@/components/ui/logo";
 import { MiniCart } from "@/components/cart/mini-cart";
 import { SearchSheet } from "./search-sheet";
 import { MobileMenu } from "./mobile-menu";
-import { mainNav } from "@/data/navigation";
+import { buildMainNav } from "@/data/navigation";
+import { useCatalog } from "@/features/catalog/provider";
 import { cartCount, useCart } from "@/features/cart/store";
 import { useFavorites } from "@/features/favorites/store";
 import { useHydrated } from "@/hooks/use-hydrated";
@@ -30,6 +31,8 @@ function Badge({ n }: { n: number }) {
 
 export function Header() {
   const pathname = usePathname();
+  const { products } = useCatalog();
+  const mainNav = useMemo(() => buildMainNav(products), [products]);
   const hydrated = useHydrated();
   const count = useCart((s) => cartCount(s.lines));
   const setCartOpen = useCart((s) => s.setOpen);

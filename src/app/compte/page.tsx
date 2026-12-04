@@ -3,12 +3,15 @@ import { Heart, MessageCircle } from "lucide-react";
 import { LoginForm } from "@/features/account/login-form";
 import { PageShell } from "@/components/ui/page-shell";
 import { ButtonLink } from "@/components/ui/button";
-import { siteConfig, whatsappUrl } from "@/data/site";
+import { siteConfig } from "@/data/site";
+import { getSettings } from "@/lib/settings";
+import { waUrl } from "@/lib/settings-shared";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = { ...pageMetadata("Mon espace", "Votre espace SBR Luxury : favoris et suivi de commande.", "/compte"), robots: { index: false } };
 
-export default function Page() {
+export default async function Page() {
+  const settings = await getSettings();
   if (siteConfig.backendConnected)
     return (
       <PageShell title="Espace abonnés" intro="Suivez vos commandes, vos favoris et accédez à des offres exclusives." narrow>
@@ -20,8 +23,8 @@ export default function Page() {
       <div className="mx-auto grid max-w-xl gap-3">
         <div className="rounded-[var(--radius-card)] border border-stone p-6">
           <h2 className="text-2xl">Suivre ma commande</h2>
-          <p className="mt-1 text-sm text-muted">Écrivez-nous avec votre nom et le détail de votre commande, nous vous répondons sur WhatsApp ({siteConfig.whatsapp.display}).</p>
-          <ButtonLink href={whatsappUrl("Bonjour SBR Luxury, je souhaite suivre ma commande.")} target="_blank" rel="noopener noreferrer" className="mt-4">
+          <p className="mt-1 text-sm text-muted">Écrivez-nous avec votre nom et le détail de votre commande, nous vous répondons sur WhatsApp ({settings.whatsappDisplay}).</p>
+          <ButtonLink href={waUrl(settings, "Bonjour SBR Luxury, je souhaite suivre ma commande.")} target="_blank" rel="noopener noreferrer" className="mt-4">
             <MessageCircle className="size-4" aria-hidden /> Suivre sur WhatsApp
           </ButtonLink>
         </div>

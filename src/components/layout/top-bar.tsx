@@ -2,24 +2,24 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Heart, Lock, Headphones } from "lucide-react";
-import { socialLinks } from "@/data/site";
+import { useSettings } from "@/features/settings/provider";
+import { socialLinksFor } from "@/lib/settings-shared";
 import { SocialIcon } from "@/components/ui/social-link";
 
-const messages = [
-  { icon: Heart, text: "Livraison gratuite en France 🇫🇷" },
-  { icon: Lock, text: "Paiement sécurisé" },
-  { icon: Headphones, text: "Service client 7j/7" },
-];
+const icons = [Heart, Lock, Headphones];
 
 export function TopBar() {
+  const settings = useSettings();
+  const socialLinks = socialLinksFor(settings);
+  const messages = settings.announcements.map((text, n) => ({ icon: icons[n % icons.length]!, text }));
   const [i, setI] = useState(0);
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) return;
     const t = setInterval(() => setI((n) => (n + 1) % messages.length), 3500);
     return () => clearInterval(t);
-  }, []);
-  const M = messages[i]!;
+  }, [messages.length]);
+  const M = messages[i % messages.length]!;
   return (
     <section aria-label="Informations boutique" className="on-dark bg-ink text-white">
       <div className="mx-auto flex h-10 max-w-[var(--container-page)] items-center justify-between gap-4 px-4 text-xs sm:px-6">

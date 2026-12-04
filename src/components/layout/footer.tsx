@@ -5,7 +5,9 @@ import { NewsletterForm } from "./newsletter-form";
 import { footerLinks } from "@/data/navigation";
 import { MessageCircle } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
-import { siteConfig, socialHandle, socialLinks, whatsappUrl } from "@/data/site";
+import { siteConfig, socialHandle } from "@/data/site";
+import { getSettings } from "@/lib/settings";
+import { GREETING, socialLinksFor, waUrl } from "@/lib/settings-shared";
 
 function Links({ title, items }: { title: string; items: { label: string; href: string }[] }) {
   const list = (
@@ -32,7 +34,9 @@ function Links({ title, items }: { title: string; items: { label: string; href: 
   );
 }
 
-export function Footer() {
+export async function Footer() {
+  const settings = await getSettings();
+  const socialLinks = socialLinksFor(settings);
   return (
     <footer className="border-t border-stone bg-cream">
       <div className="mx-auto grid max-w-[var(--container-page)] gap-x-8 gap-y-2 px-4 py-12 sm:px-6 md:grid-cols-3 lg:grid-cols-[1fr_1fr_1fr_1fr_1.5fr] lg:py-14">
@@ -58,8 +62,8 @@ export function Footer() {
           ) : (
             <>
               <h2 className="font-serif text-xl">Une question, une commande ?</h2>
-              <p className="mt-1 text-sm text-muted">Écris-nous sur WhatsApp : {siteConfig.whatsapp.display}. Nous répondons 7j/7.</p>
-              <ButtonLink href={whatsappUrl("Bonjour SBR Luxury, j'ai une question.")} target="_blank" rel="noopener noreferrer" className="mt-4 w-full sm:w-auto">
+              <p className="mt-1 text-sm text-muted">Écris-nous sur WhatsApp : {settings.whatsappDisplay}. Nous répondons 7j/7.</p>
+              <ButtonLink href={waUrl(settings, GREETING)} target="_blank" rel="noopener noreferrer" className="mt-4 w-full sm:w-auto">
                 <MessageCircle className="size-4" aria-hidden /> Écrire sur WhatsApp
               </ButtonLink>
             </>

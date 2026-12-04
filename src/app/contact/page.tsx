@@ -2,13 +2,16 @@ import type { Metadata } from "next";
 import { ContactForm } from "@/features/account/contact-form";
 import { PageShell } from "@/components/ui/page-shell";
 import { SocialIcon } from "@/components/ui/social-link";
-import { siteConfig, socialLinks } from "@/data/site";
+import { getSettings } from "@/lib/settings";
+import { socialLinksFor } from "@/lib/settings-shared";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata("Contact", "Contactez le service client SBR Luxury, 7j/7.", "/contact");
-export default function Page() {
+export default async function Page() {
+  const settings = await getSettings();
+  const socialLinks = socialLinksFor(settings);
   return (
-    <PageShell title="Contact" intro={`Une question ? Notre équipe vous répond 7j/7 sur WhatsApp (${siteConfig.whatsapp.display}) ou par e-mail : ${siteConfig.contactEmail}.`}>
+    <PageShell title="Contact" intro={`Une question ? Notre équipe vous répond 7j/7 sur WhatsApp (${settings.whatsappDisplay}) ou par e-mail : ${settings.contactEmail}.`}>
       <div className="mx-auto grid max-w-4xl gap-10 md:grid-cols-2">
         <div><h2 className="mb-4 text-2xl">Écrivez-nous</h2><ContactForm /></div>
         <section id="precommande" className="scroll-mt-28 rounded-[var(--radius-card)] bg-cream p-6">

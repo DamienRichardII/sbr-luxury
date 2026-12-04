@@ -1,7 +1,4 @@
-import type { Metadata } from "next";
-import { AdminApp } from "@/features/admin/admin-app";
-
-export const metadata: Metadata = { title: "Administration", robots: { index: false, follow: false } };
+import { Dashboard } from "@/features/admin/dashboard";
 export default function Page() {
-  return <AdminApp />;
+  return <Dashboard />;
 }

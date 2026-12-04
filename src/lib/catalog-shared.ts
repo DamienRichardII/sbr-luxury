@@ -18,20 +18,26 @@ export interface ProductRow {
   best_seller: boolean;
   is_new: boolean;
   published: boolean;
+  promo_ends_at: string | null;
   created_at: string;
 }
 
 /** `rank` = position par date de création (plus grand = plus récent). */
 export function rowToProduct(r: ProductRow, rank: number): Product {
-  const compare = r.compare_at_price == null ? undefined : Number(r.compare_at_price);
+  let price = Number(r.price);
+  let compare = r.compare_at_price == null ? undefined : Number(r.compare_at_price);
+  // Promotion terminée : retour automatique au prix normal (l'ancien prix devient le prix)
+  const ended = !!r.promo_ends_at && new Date(r.promo_ends_at).getTime() < Date.now();
+  if (compare && ended) { price = compare; compare = undefined; }
+  if (compare && compare <= price) compare = undefined;
   return {
     slug: r.slug,
     name: r.name,
     category: r.category,
     type: r.type,
     gender: r.gender,
-    price: Number(r.price),
-    compareAtPrice: compare && compare > Number(r.price) ? compare : undefined,
+    price,
+    compareAtPrice: compare,
     description: r.description,
     images: r.images ?? [],
     colors: r.colors?.length ? r.colors : undefined,

@@ -4,10 +4,11 @@ import { useEffect, useState } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { Logo } from "@/components/ui/logo";
 import { ButtonLink } from "@/components/ui/button";
-import { siteConfig } from "@/data/site";
+import { useSettings } from "@/features/settings/provider";
 
 /** Hero : UNIQUEMENT le logo + 2 CTA, centrés. Aucun autre texte. */
 export function Hero() {
+  const { heroImage } = useSettings();
   const [imgOk, setImgOk] = useState(true);
   const [desktop, setDesktop] = useState(false);
   const { scrollY } = useScroll();
@@ -28,7 +29,7 @@ export function Hero() {
       {imgOk && (
         <motion.div aria-hidden className="absolute -inset-y-8 inset-x-0 -z-10" style={desktop ? { y } : undefined}>
           <Image
-            src={siteConfig.heroImage}
+            src={heroImage}
             alt=""
             fill
             priority

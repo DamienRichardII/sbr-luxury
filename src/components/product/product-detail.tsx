@@ -7,14 +7,15 @@ import { FavoriteButton } from "./favorite-button";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/features/cart/store";
 import { useToast } from "@/components/ui/toast";
-import { siteConfig } from "@/data/site";
+import { useSettings } from "@/features/settings/provider";
 import { useCatalog } from "@/features/catalog/provider";
-import { openWhatsApp, orderMessage } from "@/lib/whatsapp";
+import { placeOrder } from "@/lib/orders";
 import { cn, discountPercent, formatPrice } from "@/lib/utils";
 
 export function ProductDetail({ product }: { product: Product }) {
   const add = useCart((s) => s.add);
   const { products } = useCatalog();
+  const settings = useSettings();
   const show = useToast((s) => s.show);
   const [color, setColor] = useState(product.colors?.[0]);
   const [size, setSize] = useState<string | undefined>();
@@ -29,7 +30,7 @@ export function ProductDetail({ product }: { product: Product }) {
   };
   const onOrderNow = () => {
     if (product.sizes?.length && !size) { setSizeError(true); return; }
-    openWhatsApp(orderMessage([{ slug: product.slug, quantity: qty, color, size }], products, window.location.origin));
+    placeOrder([{ slug: product.slug, quantity: qty, color, size }], products, settings);
   };
   const opt = (on: boolean) => cn("min-h-11 min-w-11 rounded-full border px-4 text-sm transition-colors", on ? "border-ink bg-ink text-white" : "border-stone hover:border-ink");
 
@@ -75,7 +76,7 @@ export function ProductDetail({ product }: { product: Product }) {
           <MessageCircle className="size-4" aria-hidden /> Commander directement sur WhatsApp
         </Button>
         <ul className="mt-8 space-y-1 border-t border-stone pt-5 text-sm text-muted">
-          <li>{siteConfig.freeShippingLabel}</li>
+          <li>{settings.freeShippingLabel}</li>
           <li>Commande et règlement via WhatsApp</li>
           <li>Service client 7j/7</li>
         </ul>

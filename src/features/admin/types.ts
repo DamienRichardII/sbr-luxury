@@ -28,9 +28,13 @@ export const productFormSchema = z.object({
   bestSeller: z.boolean(),
   isNew: z.boolean(),
   published: z.boolean(),
+  promoEndsAt: z.string().trim().transform((v) => (v ? new Date(`${v}T23:59:59`).toISOString() : null)),
 }).refine((v) => v.compareAtPrice == null || v.compareAtPrice > v.price, {
   path: ["compareAtPrice"],
   message: "L’ancien prix doit être supérieur au prix actuel",
+}).refine((v) => v.promoEndsAt == null || v.compareAtPrice != null, {
+  path: ["promoEndsAt"],
+  message: "Renseignez l’ancien prix barré pour programmer une fin de promotion",
 });
 export type ProductFormInput = z.input<typeof productFormSchema>;
 export type ProductFormOutput = z.output<typeof productFormSchema>;
@@ -53,6 +57,7 @@ export interface AdminRow {
   best_seller: boolean;
   is_new: boolean;
   published: boolean;
+  promo_ends_at: string | null;
   created_at: string;
 }
 
