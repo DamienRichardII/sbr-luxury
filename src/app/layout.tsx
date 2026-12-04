@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   openGraph: { siteName: siteConfig.name, locale: "fr_FR", type: "website" },
   alternates: { canonical: "/" },
 };
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#f6f2ec" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#f0e9dd" };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const [products, settings] = await Promise.all([getCatalog(), getSettings()]);

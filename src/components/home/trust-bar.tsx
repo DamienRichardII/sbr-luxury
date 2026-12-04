@@ -8,7 +8,7 @@ const items = [
 
 export function TrustBar() {
   return (
-    <section aria-label="Nos engagements" className="border-b border-stone bg-paper">
+    <section aria-label="Nos engagements" className="border-b border-stone bg-cream">
       <ul className="mx-auto grid max-w-[var(--container-page)] grid-cols-3 gap-2 px-3 py-5 sm:px-6 sm:py-6">
         {items.map(({ icon: Icon, label }) => (
           <li key={label} className="flex flex-col items-center gap-2 text-center sm:flex-row sm:justify-center sm:gap-4">
