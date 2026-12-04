@@ -30,8 +30,8 @@ export const whatsappUrl = (text = "") =>
 export const socialLinks = [
   { id: "whatsapp", label: "WhatsApp", href: whatsappUrl("Bonjour SBR Luxury, j'ai une question.") },
   { id: "tiktok", label: "TikTok", href: "https://www.tiktok.com/@sbrluxury" },
-  { id: "instagram", label: "Instagram", href: "https://www.instagram.com/sbrluxury" },
+  { id: "instagram", label: "Instagram", href: "https://www.instagram.com/sbr__luxury" },
   { id: "snapchat", label: "Snapchat", href: "https://www.snapchat.com/add/sbrluxury" },
 ] as const; // URLs à vérifier avec le client (handle @sbrluxury d'après la maquette)
 
-export const socialHandle = "@sbrluxury";
+export const socialHandle = "@sbr__luxury";

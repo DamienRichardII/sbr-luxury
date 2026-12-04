@@ -25,7 +25,7 @@ export const defaultSettings: Settings = {
   freeShippingLabel: siteConfig.freeShippingLabel,
   announcements: ["Livraison gratuite en France 🇫🇷", "Paiement sécurisé", "Service client 7j/7"],
   tiktok: "https://www.tiktok.com/@sbrluxury",
-  instagram: "https://www.instagram.com/sbrluxury",
+  instagram: "https://www.instagram.com/sbr__luxury",
   snapchat: "https://www.snapchat.com/add/sbrluxury",
   heroImage: siteConfig.heroImage,
   editorialImage: siteConfig.editorialImage,
