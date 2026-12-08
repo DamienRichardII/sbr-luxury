@@ -7,7 +7,7 @@ export const siteConfig = {
   currency: "EUR",
   locale: "fr-FR",
   /** Canal de commande actuel : WhatsApp (numéro au format international, sans + ni espaces) */
-  whatsapp: { number: "33668290610", display: "+33 6 68 29 06 10" },
+  whatsapp: { number: "33782751599", display: "+33 7 82 75 15 99" },
   /** Passe à true quand Stripe Checkout est branché */
   paymentsConnected: false,
   /** Passe à true quand Supabase (auth/DB) est branché */
