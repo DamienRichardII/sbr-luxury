@@ -5,6 +5,7 @@ import { CategoryCards } from "@/components/home/category-cards";
 import { BestSellers } from "@/components/home/best-sellers";
 import { EditorialBanner } from "@/components/home/editorial-banner";
 import { Services } from "@/components/home/services";
+import { HowToOrder } from "@/components/home/how-to-order";
 import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -20,6 +21,7 @@ export default function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(org) }} />
       <Hero />
       <TrustBar />
+      <HowToOrder />
       <CategoryCards />
       <BestSellers />
       <EditorialBanner />
