@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useAdmin } from "./context";
 import { PageHeading, Panel } from "./ui";
 import type { AdminRow } from "./types";
+import { splitImages } from "@/lib/catalog-shared";
 
 interface Stats { total: number; outOfStock: number; hidden: number; noPhoto: number; pending: number | null }
 
@@ -23,7 +24,7 @@ export function Dashboard() {
           total: rows.length,
           outOfStock: rows.filter((r) => !r.in_stock).length,
           hidden: rows.filter((r) => !r.published).length,
-          noPhoto: rows.filter((r) => r.images.length === 0).length,
+          noPhoto: rows.filter((r) => splitImages(r.images).images.length + Object.keys(splitImages(r.images).colorImages).length === 0).length,
           pending: orders.error ? null : (orders.count ?? 0),
         });
     })();

@@ -22,6 +22,26 @@ export interface ProductRow {
   created_at: string;
 }
 
+/**
+ * Les photos par couleur sont stockées dans la même colonne `images`, sous la forme
+ * « couleur::Nom::url » : aucune migration de base de données n'est nécessaire.
+ */
+const COLOR_IMG = /^couleur::(.+?)::(.+)$/;
+export function splitImages(list: string[] | null | undefined) {
+  const images: string[] = [];
+  const colorImages: Record<string, string[]> = {};
+  for (const s of list ?? []) {
+    const m = COLOR_IMG.exec(s);
+    if (m) (colorImages[m[1]!] ??= []).push(m[2]!);
+    else images.push(s);
+  }
+  return { images, colorImages };
+}
+export const joinImages = (images: string[], colorImages: Record<string, string[]>) => [
+  ...images,
+  ...Object.entries(colorImages).flatMap(([c, a]) => a.map((u) => `couleur::${c}::${u}`)),
+];
+
 /** `rank` = position par date de création (plus grand = plus récent). */
 export function rowToProduct(r: ProductRow, rank: number): Product {
   let price = Number(r.price);
@@ -30,6 +50,7 @@ export function rowToProduct(r: ProductRow, rank: number): Product {
   const ended = !!r.promo_ends_at && new Date(r.promo_ends_at).getTime() < Date.now();
   if (compare && ended) { price = compare; compare = undefined; }
   if (compare && compare <= price) compare = undefined;
+  const { images, colorImages } = splitImages(r.images);
   return {
     slug: r.slug,
     name: r.name,
@@ -39,8 +60,9 @@ export function rowToProduct(r: ProductRow, rank: number): Product {
     price,
     compareAtPrice: compare,
     description: r.description,
-    images: r.images ?? [],
+    images: images.length ? images : Object.values(colorImages).flat(),
     colors: r.colors?.length ? r.colors : undefined,
+    colorImages: Object.keys(colorImages).length ? colorImages : undefined,
     sizes: r.sizes?.length ? r.sizes : undefined,
     inStock: r.in_stock,
     bestSeller: r.best_seller,

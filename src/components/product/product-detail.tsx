@@ -36,7 +36,7 @@ export function ProductDetail({ product }: { product: Product }) {
 
   return (
     <div className="grid gap-8 lg:grid-cols-2 lg:gap-14">
-      <ProductGallery images={product.images} name={product.name} label={product.type} />
+      <ProductGallery key={color} images={(color && product.colorImages?.[color]?.length ? product.colorImages[color] : product.images)} name={product.name} label={product.type} />
       <div className="lg:py-4">
         <p className="text-xs uppercase tracking-[0.18em] text-muted">{product.type}</p>
         <h1 className="text-display mt-1">{product.name}</h1>

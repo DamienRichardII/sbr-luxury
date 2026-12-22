@@ -7,6 +7,9 @@ import { useAdmin } from "./context";
 import { ProductForm } from "./product-form";
 import { PageHeading, chip, checkClass } from "./ui";
 import { categories, type AdminRow } from "./types";
+import { splitImages } from "@/lib/catalog-shared";
+
+const cover = (r: AdminRow) => { const s = splitImages(r.images); return s.images[0] ?? Object.values(s.colorImages)[0]?.[0]; };
 
 type View = { kind: "list" } | { kind: "form"; row?: AdminRow; duplicate?: boolean };
 
@@ -82,9 +85,9 @@ export function ProductsSection() {
         <ul className="divide-y divide-stone rounded-[var(--radius-card)] border border-stone bg-white px-4">
           {shown.map((r) => (
             <li key={r.id} className="flex flex-wrap items-center gap-4 py-3">
-              {r.images[0] ? (
+              {cover(r) ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={r.images[0]} alt="" className="h-20 w-16 shrink-0 rounded-md bg-stone object-cover" />
+                <img src={cover(r)} alt="" className="h-20 w-16 shrink-0 rounded-md bg-stone object-cover" />
               ) : (
                 <div className="grid h-20 w-16 shrink-0 place-items-center rounded-md bg-stone text-[0.6rem] text-muted" aria-hidden>Sans photo</div>
               )}

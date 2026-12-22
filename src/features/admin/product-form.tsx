@@ -8,7 +8,7 @@ import { Field, inputClass } from "./field";
 import { useAdmin } from "./context";
 import { uploadImage } from "./upload";
 import { checkClass } from "./ui";
-import { slugify } from "@/lib/catalog-shared";
+import { joinImages, slugify, splitImages } from "@/lib/catalog-shared";
 import { categories, genders, productFormSchema, splitList, type AdminRow, type ProductFormInput, type ProductFormOutput } from "./types";
 
 const defaults = (r: AdminRow | undefined, duplicate: boolean): ProductFormInput => ({
@@ -33,11 +33,13 @@ export function ProductForm({ row, duplicate = false, existingTypes, onSaved, on
 }) {
   const { supabase } = useAdmin();
   const editing = !!row && !duplicate;
-  const [images, setImages] = useState<string[]>(row?.images ?? []);
+  const initial = splitImages(row?.images);
+  const [images, setImages] = useState<string[]>(initial.images);
+  const [colorImages, setColorImages] = useState<Record<string, string[]>>(initial.colorImages);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const fileRef = useRef<HTMLInputElement>(null);
-  const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<ProductFormInput, unknown, ProductFormOutput>({
+  const { register, handleSubmit, watch, formState: { errors, isSubmitting } } = useForm<ProductFormInput, unknown, ProductFormOutput>({
     resolver: zodResolver(productFormSchema),
     defaultValues: defaults(row, duplicate),
   });
@@ -55,6 +57,19 @@ export function ProductForm({ row, duplicate = false, existingTypes, onSaved, on
     setBusy(false);
     if (fileRef.current) fileRef.current.value = "";
   };
+  const colorList = splitList(watch("colors") ?? "");
+  const uploadColor = async (color: string, files: FileList | null) => {
+    if (!files?.length) return;
+    setBusy(true);
+    setError("");
+    const urls: string[] = [];
+    for (const file of Array.from(files)) {
+      try { urls.push(await uploadImage(supabase, file, "products")); }
+      catch (e) { setError(`Envoi de « ${file.name} » impossible : ${e instanceof Error ? e.message : "erreur"}`); break; }
+    }
+    setColorImages((prev) => ({ ...prev, [color]: [...(prev[color] ?? []), ...urls] }));
+    setBusy(false);
+  };
   const move = (i: number, d: number) => setImages((a) => {
     const n = [...a]; const j = i + d;
     if (j < 0 || j >= n.length) return a;
@@ -66,8 +81,10 @@ export function ProductForm({ row, duplicate = false, existingTypes, onSaved, on
     setError("");
     const payload = {
       name: v.name, category: v.category, type: v.type, gender: v.gender, price: v.price,
-      compare_at_price: v.compareAtPrice, promo_ends_at: v.promoEndsAt, description: v.description, images,
-      colors: splitList(v.colors), sizes: splitList(v.sizes),
+      compare_at_price: v.compareAtPrice, promo_ends_at: v.promoEndsAt, description: v.description,
+      images: joinImages(images, Object.fromEntries(Object.entries(colorImages).filter(([k, a]) => a.length && splitList(v.colors).includes(k)))),
+      colors: splitList(v.colors),
+      sizes: splitList(v.sizes),
       in_stock: v.inStock, best_seller: v.bestSeller, is_new: v.isNew, published: v.published,
     };
     if (editing) {
@@ -134,9 +151,32 @@ export function ProductForm({ row, duplicate = false, existingTypes, onSaved, on
       </div>
       <Field label="Description" error={errors.description?.message}><textarea rows={4} className={`${inputClass} py-3`} {...register("description")} /></Field>
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label="Couleurs" hint="Séparées par des virgules : Noir, Beige"><input className={inputClass} {...register("colors")} /></Field>
+        <Field label="Couleurs" hint="Séparées par des virgules : Noir, Beige. Les champs de photos par couleur apparaissent juste en dessous."><input className={inputClass} {...register("colors")} /></Field>
         <Field label="Tailles" hint="Séparées par des virgules : S, M, L ou 40, 41, 42"><input className={inputClass} {...register("sizes")} /></Field>
       </div>
+      {colorList.length > 0 && (
+        <fieldset className="space-y-4">
+          <legend className="text-sm font-medium">Photos par couleur <span className="font-normal text-muted">(facultatif : le site affiche ces photos quand le client choisit la couleur)</span></legend>
+          {colorList.map((c, ci) => (
+            <div key={c} className="space-y-2 border border-stone p-3">
+              <p className="text-sm font-medium">{c}</p>
+              {(colorImages[c] ?? []).length > 0 && (
+                <ul className="flex flex-wrap gap-2">
+                  {(colorImages[c] ?? []).map((src, i) => (
+                    <li key={src} className="w-20 space-y-1">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={src} alt={`${c}, photo ${i + 1}`} className="aspect-[4/5] w-full bg-stone object-cover" />
+                      <button type="button" aria-label={`Retirer la photo ${i + 1} de ${c}`} onClick={() => setColorImages((p) => ({ ...p, [c]: (p[c] ?? []).filter((_, k) => k !== i) }))} className="grid h-9 w-full place-items-center border border-stone text-red-700"><Trash2 className="size-4" aria-hidden /></button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <input id={`color-photos-${ci}`} type="file" accept="image/*" multiple className="sr-only" onChange={(e) => { void uploadColor(c, e.target.files); e.target.value = ""; }} />
+              <label htmlFor={`color-photos-${ci}`} className="inline-flex min-h-11 cursor-pointer items-center gap-2 border border-ink/80 px-4 text-sm hover:bg-ink hover:text-white"><ImagePlus className="size-4" aria-hidden /> {busy ? "Envoi en cours…" : `Ajouter des photos ${c}`}</label>
+            </div>
+          ))}
+        </fieldset>
+      )}
       <div className="grid gap-3 sm:grid-cols-2">
         <label className="flex min-h-11 items-center gap-3 text-sm"><input type="checkbox" className={checkClass} {...register("inStock")} /> En stock</label>
         <label className="flex min-h-11 items-center gap-3 text-sm"><input type="checkbox" className={checkClass} {...register("bestSeller")} /> Best seller</label>

@@ -16,6 +16,8 @@ export interface Product {
   /** Chemins sous /public — si le fichier est absent, un visuel de remplacement s'affiche */
   images: string[];
   colors?: string[];
+  /** Photos propres à chaque couleur (clé = nom de la couleur) */
+  colorImages?: Record<string, string[]>;
   sizes?: string[];
   inStock: boolean;
   bestSeller?: boolean;

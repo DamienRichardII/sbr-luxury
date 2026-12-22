@@ -1,0 +1,1 @@
+-- Inutile : les photos par couleur n'ont besoin d'aucune migration. Ce fichier peut etre supprime.
