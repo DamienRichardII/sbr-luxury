@@ -56,7 +56,7 @@ export function ProductDetail({ product }: { product: Product }) {
         {product.sizes && product.sizes.length > 0 && (
           <fieldset className="mt-6">
             <legend className="mb-2 text-sm font-medium">Taille</legend>
-            <div className="flex flex-wrap gap-2">{product.sizes.map((s) => <button key={s} type="button" aria-pressed={size === s} onClick={() => { setSize(s); setSizeError(false); }} className={opt(size === s)}>{s}</button>)}</div>
+            <div className="flex flex-wrap gap-2">{product.sizes.map((s) => { const out = product.soldOutSizes?.includes(s); return <button key={s} type="button" disabled={out} aria-pressed={size === s} aria-label={out ? `${s} (épuisée)` : s} onClick={() => { setSize(s); setSizeError(false); }} className={cn(opt(size === s), out && "cursor-not-allowed text-muted line-through opacity-50 hover:border-stone")}>{s}</button>; })}</div>
             {sizeError && <p role="alert" className="mt-2 text-sm text-red-700">Veuillez choisir une taille.</p>}
           </fieldset>
         )}

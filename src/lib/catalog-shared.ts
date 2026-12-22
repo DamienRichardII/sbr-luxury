@@ -42,6 +42,17 @@ export const joinImages = (images: string[], colorImages: Record<string, string[
   ...Object.entries(colorImages).flatMap(([c, a]) => a.map((u) => `couleur::${c}::${u}`)),
 ];
 
+/** Tailles : « epuise::M » = taille proposée mais épuisée (même colonne `sizes`, aucune migration). */
+export function splitSizes(list: string[] | null | undefined) {
+  const sizes: string[] = [];
+  const soldOut: string[] = [];
+  for (const s of list ?? []) {
+    if (s.startsWith("epuise::")) { sizes.push(s.slice(8)); soldOut.push(s.slice(8)); }
+    else sizes.push(s);
+  }
+  return { sizes, soldOut };
+}
+
 /** `rank` = position par date de création (plus grand = plus récent). */
 export function rowToProduct(r: ProductRow, rank: number): Product {
   let price = Number(r.price);
@@ -51,6 +62,7 @@ export function rowToProduct(r: ProductRow, rank: number): Product {
   if (compare && ended) { price = compare; compare = undefined; }
   if (compare && compare <= price) compare = undefined;
   const { images, colorImages } = splitImages(r.images);
+  const { sizes, soldOut } = splitSizes(r.sizes);
   return {
     slug: r.slug,
     name: r.name,
@@ -63,7 +75,8 @@ export function rowToProduct(r: ProductRow, rank: number): Product {
     images: images.length ? images : Object.values(colorImages).flat(),
     colors: r.colors?.length ? r.colors : undefined,
     colorImages: Object.keys(colorImages).length ? colorImages : undefined,
-    sizes: r.sizes?.length ? r.sizes : undefined,
+    sizes: sizes.length ? sizes : undefined,
+    soldOutSizes: soldOut.length ? soldOut : undefined,
     inStock: r.in_stock,
     bestSeller: r.best_seller,
     isNew: r.is_new,

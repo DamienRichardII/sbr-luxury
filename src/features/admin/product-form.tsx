@@ -8,7 +8,7 @@ import { Field, inputClass } from "./field";
 import { useAdmin } from "./context";
 import { uploadImage } from "./upload";
 import { checkClass } from "./ui";
-import { joinImages, slugify, splitImages } from "@/lib/catalog-shared";
+import { joinImages, slugify, splitImages, splitSizes } from "@/lib/catalog-shared";
 import { categories, genders, productFormSchema, splitList, type AdminRow, type ProductFormInput, type ProductFormOutput } from "./types";
 
 const defaults = (r: AdminRow | undefined, duplicate: boolean): ProductFormInput => ({
@@ -20,7 +20,7 @@ const defaults = (r: AdminRow | undefined, duplicate: boolean): ProductFormInput
   compareAtPrice: r?.compare_at_price != null ? String(r.compare_at_price) : "",
   description: r?.description ?? "",
   colors: r?.colors.join(", ") ?? "",
-  sizes: r?.sizes.join(", ") ?? "",
+  sizes: "",
   inStock: r?.in_stock ?? true,
   bestSeller: r?.best_seller ?? false,
   isNew: r?.is_new ?? false,
@@ -36,6 +36,10 @@ export function ProductForm({ row, duplicate = false, existingTypes, onSaved, on
   const initial = splitImages(row?.images);
   const [images, setImages] = useState<string[]>(initial.images);
   const [colorImages, setColorImages] = useState<Record<string, string[]>>(initial.colorImages);
+  const initSizes = splitSizes(row?.sizes);
+  const [sizes, setSizes] = useState<string[]>(initSizes.sizes);
+  const [soldOut, setSoldOut] = useState<string[]>(initSizes.soldOut);
+  const [customSize, setCustomSize] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const fileRef = useRef<HTMLInputElement>(null);
@@ -84,7 +88,7 @@ export function ProductForm({ row, duplicate = false, existingTypes, onSaved, on
       compare_at_price: v.compareAtPrice, promo_ends_at: v.promoEndsAt, description: v.description,
       images: joinImages(images, Object.fromEntries(Object.entries(colorImages).filter(([k, a]) => a.length && splitList(v.colors).includes(k)))),
       colors: splitList(v.colors),
-      sizes: splitList(v.sizes),
+      sizes: sizes.map((s) => (soldOut.includes(s) ? `epuise::${s}` : s)),
       in_stock: v.inStock, best_seller: v.bestSeller, is_new: v.isNew, published: v.published,
     };
     if (editing) {
@@ -152,8 +156,37 @@ export function ProductForm({ row, duplicate = false, existingTypes, onSaved, on
       <Field label="Description" error={errors.description?.message}><textarea rows={4} className={`${inputClass} py-3`} {...register("description")} /></Field>
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Couleurs" hint="Séparées par des virgules : Noir, Beige. Les champs de photos par couleur apparaissent juste en dessous."><input className={inputClass} {...register("colors")} /></Field>
-        <Field label="Tailles" hint="Séparées par des virgules : S, M, L ou 40, 41, 42"><input className={inputClass} {...register("sizes")} /></Field>
+        <div className="sm:col-span-2" />
       </div>
+      <fieldset className="space-y-3">
+        <legend className="text-sm font-medium">Tailles disponibles <span className="font-normal text-muted">(cliquez pour proposer une taille ; aucune = pas de choix de taille sur le site)</span></legend>
+        {[{ l: "Vêtements", v: ["XS", "S", "M", "L", "XL", "XXL"] }, { l: "Chaussures", v: ["36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46"] }, { l: "Autre", v: ["Taille unique"] }].map((g) => (
+          <div key={g.l} className="flex flex-wrap items-center gap-2">
+            <span className="w-24 text-xs text-muted">{g.l}</span>
+            {g.v.map((s) => {
+              const on = sizes.includes(s);
+              return <button key={s} type="button" aria-pressed={on} onClick={() => setSizes((a) => (on ? a.filter((x) => x !== s) : [...a, s]))} className={`min-h-11 min-w-11 border px-3 text-sm ${on ? "border-ink bg-ink text-white" : "border-stone hover:border-ink"}`}>{s}</button>;
+            })}
+          </div>
+        ))}
+        <div className="flex flex-wrap items-end gap-2">
+          <div className="space-y-1"><label htmlFor="custom-size" className="text-xs text-muted">Autre taille (ex. 90, 95, 7 ans)</label><input id="custom-size" className={inputClass} value={customSize} onChange={(e) => setCustomSize(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); const t = customSize.trim(); if (t && !sizes.includes(t)) setSizes((a) => [...a, t]); setCustomSize(""); } }} /></div>
+          <Button variant="outline" onClick={() => { const t = customSize.trim(); if (t && !sizes.includes(t)) setSizes((a) => [...a, t]); setCustomSize(""); }}>Ajouter</Button>
+        </div>
+        {sizes.length > 0 && (
+          <ul className="space-y-1 border border-stone p-3">
+            {sizes.map((s) => (
+              <li key={s} className="flex flex-wrap items-center justify-between gap-2 text-sm">
+                <span className={soldOut.includes(s) ? "text-muted line-through" : "font-medium"}>{s}</span>
+                <span className="flex items-center gap-4">
+                  <label className="flex min-h-11 items-center gap-2"><input type="checkbox" className={checkClass} checked={soldOut.includes(s)} onChange={(e) => setSoldOut((a) => (e.target.checked ? [...a, s] : a.filter((x) => x !== s)))} /> Épuisée</label>
+                  <button type="button" aria-label={`Retirer la taille ${s}`} onClick={() => { setSizes((a) => a.filter((x) => x !== s)); setSoldOut((a) => a.filter((x) => x !== s)); }} className="grid size-11 place-items-center text-red-700"><Trash2 className="size-4" aria-hidden /></button>
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </fieldset>
       {colorList.length > 0 && (
         <fieldset className="space-y-4">
           <legend className="text-sm font-medium">Photos par couleur <span className="font-normal text-muted">(facultatif : le site affiche ces photos quand le client choisit la couleur)</span></legend>
