@@ -22,6 +22,9 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#f0e9dd" };
 
+/** Boutique toujours à jour : les pages sont générées à chaque visite (le catalogue et les réglages viennent de Supabase). */
+export const dynamic = "force-dynamic";
+
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const [products, settings] = await Promise.all([getCatalog(), getSettings()]);
   return (
