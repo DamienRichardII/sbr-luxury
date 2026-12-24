@@ -10,8 +10,6 @@ import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export const revalidate = 60;
-export const generateStaticParams = async () => (await getCatalog()).map((p) => ({ slug: p.slug }));
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = findProduct(await getCatalog(), (await params).slug);
